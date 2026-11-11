@@ -148,6 +148,9 @@
         <li><a href="#网络层与ip数据报">网络层与IP数据报</a></li>
         <li><a href="#ip地址与子网划分">IP地址与子网划分</a></li>
         <li><a href="#arp-dhcp-icmp-ipv6">ARP, DHCP, ICMP, IPv6</a></li>
+        <li><a href="#路由算法与路由协议">路由算法与路由协议</a></li>
+        <li><a href="#传输层与udp">传输层与UDP</a></li>
+        <li><a href="#tcp连接管理">TCP连接管理</a></li>
       </ul>
     </li>
   </ul>
@@ -165,12 +168,12 @@
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">222</div>
+    <div>文章</div><div class="sidebar-state-number">224</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
     <div class="sidebar-state-number">
-      32
+      34
     </div>
   </a>
   <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
@@ -843,7 +846,207 @@ IP地址与子网划分
 <h2 id="arp-dhcp-icmp-ipv6">
 <a class="header-anchor" href="#arp-dhcp-icmp-ipv6"></a>
 ARP, DHCP, ICMP, IPv6
-</h2></div>
+</h2><p>IP地址是网络层的逻辑地址, 但真正在链路上发帧用的是MAC地址</p>
+<p>地址解析协议ARP: 已知IP地址, 找MAC</p>
+<ul>
+<li>主机A要给<strong>同一网络</strong>里的主机B发数据</li>
+<li>先查自己的ARP高速缓存, 如果没有就广播一个ARP请求</li>
+<li>当B收到后, 单播回拨自己的MAC地址, A把结果存入缓存</li>
+</ul>
+<p>IP地址始终不变, MAC地址每经过一个路由器就换一次:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261031132519944.png" alt="image-20261031132519944"></p>
+<p>动态主机配置协议DHCP: 主机的IP地址从哪来</p>
+<ul>
+<li>DHCP基于UDP, 客户端端口68, 服务器端口67</li>
+<li>一开始还没有IP地址, 所以IP先全0</li>
+<li>目的地址是广播地址</li>
+<li>分配的地址有租期, 到期前要续租</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261031132720397.png" alt="image-20261031132720397"></p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261031132946238.png" alt="image-20261031132946238"></p>
+<p>国际控制报文协议ICMP:</p>
+<ul>
+<li>ICMP报文 装在 IP数据报 里</li>
+<li>分两类: 差错报告报文and询问报文</li>
+<li>常用的<strong>ping命令</strong>用的就是ICMP回送请求和回答, 测试主机是否可达</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261031134640961.png" alt="image-20261031134640961"></p>
+<blockquote>
+<p>traceroute利用TTL, 依次对每个路由器发个TTL=i的数据报, 若TTL减到0, 就会在该路由器回一个ICMP时间超过报文</p>
+</blockquote>
+<p>网络地址转换NAT:</p>
+<ul>
+<li>IPv4约43亿个地址, 早已分配完</li>
+<li>NAT让内网的许多主机共享一个公网IP</li>
+<li>NAT路由器把<strong>私有的源地址和端口</strong>换成<strong>公网地址和新端口</strong>, 记在转换表里</li>
+<li>当响应回来时, 再查表换回去</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261031152649919.png" alt="image-20261031152649919"></p>
+<p><strong>IPv6</strong>: 地址从32位拓展到<strong>128位</strong></p>
+<ul>
+<li>8组16位, 用冒号分隔
+<code>2001:0DB8:0000:0000:0000:0000:1428:57AB</code>
+<code>2001:DB8:0:0:0:0:1428:57AB</code></li>
+<li>连续的全0组 可以用双冒号压缩 (双冒号只能用一次)
+<code>2001:DB8::1428:57AB</code></li>
+<li>基本首部固定40字节, 去掉了首部检验</li>
+<li>分片只在源主机进行, 路由器不再分片</li>
+</ul>
+<p>IPv4-&gt;IPv6的两种过渡方法:</p>
+<ul>
+<li>双协议栈: 一台设备同时装两套协议</li>
+<li>隧道技术: 把IPv6整个装进IPv4数据报</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261031153449075.png" alt="image-20261031153449075"></p>
+<blockquote>
+<p>IP多播: D类地址
+IGMP: 主机告诉本地路由器加入了哪个组</p>
+</blockquote>
+<h2 id="路由算法与路由协议">
+<a class="header-anchor" href="#%e8%b7%af%e7%94%b1%e7%ae%97%e6%b3%95%e4%b8%8e%e8%b7%af%e7%94%b1%e5%8d%8f%e8%ae%ae"></a>
+路由算法与路由协议
+</h2><p>路由器的转发表由路由选择协议计算出来</p>
+<p>互联网被划分成许多自治系统AS, 每个AS由一个机构管理</p>
+<ul>
+<li>AS内部用内部网关协议IGP, 主要是RIP和OSPF</li>
+<li>AS之间用外部网关协议, 主要是BGP</li>
+</ul>
+<p>RIP: 基于<strong>距离向量</strong>算法</p>
+<ul>
+<li>每个路由器只和相邻路由器交换信息</li>
+<li>交换的是自己的整张路由表 (也就是到各个网络有多远)</li>
+<li>距离用跳数衡量, 最大15跳 (16就代表不可达)</li>
+<li>所以RIP只适合小型网络</li>
+</ul>
+<p>距离向量的更新规则:
+收到邻居X的路由表 -&gt; 每项距离+1, 下一跳改为X</p>
+<ul>
+<li>本来就没有这个目的网络 -&gt; 直接添加这条路由</li>
+<li>这条路由的原来的下一跳就是X -&gt; 直接替换这条路由 [X更新了信息, 我也要跟着更新]</li>
+<li>这条路由的原来的下一跳不是X -&gt; 新距离更短才替换</li>
+</ul>
+<blockquote>
+<p>X 说：我到 D 需要 N 跳</p>
+<p>那 R 走这条路线的话：R → X → … → D，一共要 <code>N+1</code> 跳</p>
+<p>所以预处理：距离 + 1，下一跳写 X</p>
+</blockquote>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261101205550611.png" alt="image-20261101205550611"></p>
+</blockquote>
+<p>距离向量有个缺点: 好消息传的快, 坏消息传得慢
+-&gt; 计数到无穷: 某个网络断了后, 路由器互相以为对方可到达, 直到距离每次+1一直加到16才发现不可达</p>
+<p>OSPF: 基于<strong>链路状态</strong>算法</p>
+<ul>
+<li>每个路由器把自己和邻居之间的链路状态用洪泛法发给所有路由器</li>
+<li>每个路由器都得到全网的拓扑图, 在用Dijkstra算法算出最短路径</li>
+<li>只有链路状态变化时, 才重新泛洪</li>
+</ul>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103194021539.png" alt="image-20261103194021539"></p>
+</blockquote>
+<p>OSPF收敛快, 没有&quot;坏消息传得慢&quot;的问题, 适合大型网络</p>
+<p>BGP: 路径向量协议: 用在不同的自治系统之间</p>
+<ul>
+<li>不追求最短路径, 只追求可到达且比较好的路由</li>
+<li>交换的是完整的AS路径</li>
+<li>也 能避免环路</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103194304037.png" alt="image-20261103194304037"></p>
+<blockquote>
+<p>AS: Autonomous System: 自治系统</p>
+</blockquote>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103194418788.png" alt="image-20261103194418788"></p>
+</blockquote>
+<h2 id="传输层与udp">
+<a class="header-anchor" href="#%e4%bc%a0%e8%be%93%e5%b1%82%e4%b8%8eudp"></a>
+传输层与UDP
+</h2><p>网络层把分组送到了目的主机, 但是主机上同时运行着多个应用进程
+传输层负责把数据交给谁: 为两台主机上的应用进程提供端到端的通信</p>
+<blockquote>
+<p>网络层: 提供主机之间的通信
+传输层: 提供进程之间的通信</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103200227535.png" alt="image-20261103200227535"></p>
+</blockquote>
+<p>端口号: 16位</p>
+<ul>
+<li>范围: 0~65535</li>
+<li>0到1023是熟知端口, 留给常用的服务器程序
+<ul>
+<li>HTTP 80</li>
+<li>HTTPS 43</li>
+<li>DNS 53</li>
+</ul>
+</li>
+<li>1024到49151是登记端口</li>
+<li>49152到65535是短暂端口, 供客户端临时使用</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103200500102.png" alt="image-20261103200500102"></p>
+<p>套接字socket: <code>IP:端口</code></p>
+<ul>
+<li>一条TCP连接, 由两端的两个套接字唯一确定</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103200720999.png" alt="image-20261103200720999"></p>
+<p>复用和分用:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/PixPin_2026-11-03_20-09-14.gif" alt="PixPin_2026-11-03_20-09-14"></p>
+<p>传输层有两个协议: TCP与UDP</p>
+<ul>
+<li>TCP: <code>首部至少20字节</code>, <code>面向字节流</code>
+<ul>
+<li>面向连接</li>
+<li>可靠交付</li>
+<li>字节流</li>
+<li>常用应用: <strong>HTTP</strong>, FTP, SMTP, POP3, Telnet, <strong>SSH</strong>, BGP</li>
+</ul>
+</li>
+<li>UDP: <code>首部8字节</code>, <code>面向报文</code>
+<ul>
+<li>无连接</li>
+<li>尽最大努力交付</li>
+<li>常用应用: <strong>DNS</strong>, DHCP, TFTP, SNMP, RIP, 实时音视频</li>
+</ul>
+</li>
+</ul>
+<h2 id="tcp连接管理">
+<a class="header-anchor" href="#tcp%e8%bf%9e%e6%8e%a5%e7%ae%a1%e7%90%86"></a>
+TCP连接管理
+</h2><p>TCP的特点: 面向连接</p>
+<ul>
+<li>通信前要先建立连接</li>
+<li>每条连接只有两个端点, 是点对点的</li>
+<li>提供可靠交互</li>
+<li>全双工通行</li>
+<li>面向字节流: 把应用交付的数据看成一连串无结构的字节</li>
+</ul>
+<p>TCP报文段首部:</p>
+<ul>
+<li>序号和确认号都是32位</li>
+<li>序号seq: 本报文段数据的第一个字节的编号</li>
+<li>确认号ack: 希望收到对方下一个报文段数据的第一个字节的编号</li>
+<li>6个控制位</li>
+<li>窗口: 16位</li>
+<li>数据偏移=首部长度 (以<code>x4字节</code>为单位)</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103211019776.png" alt="image-20261103211019776"></p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103210201712.png" alt="image-20261103210201712"></p>
+<blockquote>
+<p>TCP给每一个字节都编号</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103210230073.png" alt="image-20261103210230073"></p>
+</blockquote>
+<p><strong>建立连接</strong>要三次握手:</p>
+<ul>
+<li>客户端发请求</li>
+<li>服务器回应请求, 并分配资源</li>
+<li>客户端向服务器建立连接</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261103211600230.png" alt="image-20261103211600230"></p>
+<blockquote>
+<p>SYN: 不能携带数据, 但消耗1个序号</p>
+<p>第三次握手的ACK: 可以携带数据, 如果不带数据就不消耗序号</p>
+<p>因为服务器在第二次握手时就要分配资源, 所以容易收到SYN洪泛攻击 (大量伪造的SYN)</p>
+</blockquote>
+<p><strong>释放连接</strong>要4次握手:</p>
+</div>
     <footer class="article-footer"><ul class="article-category-list"><li class="article-tag-list-item" data-aos="zoom-in">
     <a
       class="article-category-link"
@@ -870,6 +1073,18 @@ ARP, DHCP, ICMP, IPv6
         ></a>
         <div class="article-nav-caption">前一篇</div>
         <h3 class="article-nav-title">[Papers] Graph...Recognition</h3>
+      </div><div class="article-nav-link-wrap right"><img
+              data-src="/byzh/image1.webp"
+              data-sizes="auto"
+              alt="[x] 冷笑话"
+              class="lazyload"
+            /><a
+          href="/post/%E5%8D%81%E4%B8%87%E4%B8%AA%E4%B8%BA%E4%BB%80%E4%B9%88/%E5%86%B7%E7%AC%91%E8%AF%9D/"
+          aria-label="后一篇:[x] 冷笑话"
+          title="后一篇:[x] 冷笑话"
+        ></a>
+        <div class="article-nav-caption">后一篇</div>
+        <h3 class="article-nav-title">[x] 冷笑话</h3>
       </div></nav></article></section>
         </div><footer id="footer" aria-label="Site footer">
   <div style="width: 100%; overflow: hidden">
@@ -891,10 +1106,10 @@ ARP, DHCP, ICMP, IPv6
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;176.4k</span
+          >&nbsp;179.2k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;07:57</span>
+        <span class="icon-coffee">&nbsp;08:04</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -931,6 +1146,9 @@ ARP, DHCP, ICMP, IPv6
         <li><a href="#网络层与ip数据报">网络层与IP数据报</a></li>
         <li><a href="#ip地址与子网划分">IP地址与子网划分</a></li>
         <li><a href="#arp-dhcp-icmp-ipv6">ARP, DHCP, ICMP, IPv6</a></li>
+        <li><a href="#路由算法与路由协议">路由算法与路由协议</a></li>
+        <li><a href="#传输层与udp">传输层与UDP</a></li>
+        <li><a href="#tcp连接管理">TCP连接管理</a></li>
       </ul>
     </li>
   </ul>
@@ -948,12 +1166,12 @@ ARP, DHCP, ICMP, IPv6
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">222</div>
+    <div>文章</div><div class="sidebar-state-number">224</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
     <div class="sidebar-state-number">
-      32
+      34
     </div>
   </a>
   <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">

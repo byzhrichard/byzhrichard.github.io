@@ -198,7 +198,14 @@ A点一线烟
       <description>
         <![CDATA[<h1>[Counter-Strike] 个人设置</h1><p>作者：byzh（xxx@example.com）</p>
         
-          <h2 id="autoexeccfg">
+          <h2 id="设置">
+<a class="header-anchor" href="#%e8%ae%be%e7%bd%ae"></a>
+设置
+</h2><ul>
+<li>勾选 -&gt; 禁用全屏优化 (./bin/win64/cs2.exe)</li>
+<li>nvidia reflex低延迟 -&gt; 启用</li>
+</ul>
+<h2 id="autoexeccfg">
 <a class="header-anchor" href="#autoexeccfg"></a>
 autoexec.cfg
 </h2><blockquote>
@@ -208,9 +215,12 @@ autoexec.cfg
 <li><code>binddefaults</code>: 还原所有按键绑定</li>
 <li><code>key_listboundkeys</code>: 显示所有按键绑定</li>
 <li><code>exec autoexec.cfg</code>: 在局内控制台使用, 可以自动使用更新后的cfg</li>
+<li>dpi为800代表鼠标移动一英寸, 鼠标就移动800个像素点 -&gt; 与分辨率有关</li>
 </ul>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="o">//</span> <span class="err">鼠标灵敏度</span>
-</span></span><span class="line"><span class="cl"><span class="n">sensitivity</span> <span class="mf">0.46</span> <span class="o">//</span> <span class="mi">1600</span><span class="o">*</span><span class="mf">0.46</span> <span class="o">=</span> <span class="mi">800</span><span class="o">*</span><span class="mf">0.92</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="o">//</span> <span class="mi">4</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1280</span><span class="o">*</span><span class="mi">960</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">鼠标灵敏度</span>
+</span></span><span class="line"><span class="cl"><span class="n">sensitivity</span> <span class="mf">0.45</span> <span class="o">//</span> <span class="mi">1600</span><span class="o">*</span><span class="mf">0.45</span> <span class="o">=</span> <span class="mi">800</span><span class="o">*</span><span class="mf">0.90</span>
 </span></span><span class="line"><span class="cl"><span class="n">zoom_sensitivity_ratio</span> <span class="mi">1</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">按键绑定</span>
@@ -220,6 +230,8 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;x&#34;</span> <span class="s2">&#34;slot6&#34;</span> <span class="o">//</span> <span class="err">雷</span> 
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;q&#34;</span> <span class="s2">&#34;slot11&#34;</span> <span class="o">//</span> <span class="err">电击枪</span>
 </span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;l&#34;</span> <span class="s2">&#34;slot12&#34;</span> <span class="o">//</span> <span class="err">治疗剂</span>
+</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;MOUSE3&#34;</span> <span class="s2">&#34;player_ping&#34;</span> <span class="o">//</span> <span class="err">按下滚轮</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;MWHEELUP&#34;</span> <span class="s2">&#34;player_ping&#34;</span> <span class="o">//</span> <span class="err">滚轮向上</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;MWHEELDOWN&#34;</span> <span class="s2">&#34;player_ping&#34;</span> <span class="o">//</span> <span class="err">滚轮向下</span>
@@ -228,16 +240,18 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;capslock&#34;</span> <span class="s2">&#34;+sprint&#34;</span> <span class="o">//</span> <span class="err">静步</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;shift&#34;</span> <span class="s2">&#34;+duck&#34;</span> <span class="o">//</span> <span class="err">蹲</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;p&#34;</span> <span class="s2">&#34;toggleconsole&#34;</span> <span class="o">//</span> <span class="err">控制台</span>
+</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">unbind</span> <span class="s2">&#34;`&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;`&#34;</span>  <span class="s2">&#34;toggleradarscale&#34;</span> <span class="o">//</span> <span class="err">修改雷达缩放</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">unbind</span> <span class="s2">&#34;u&#34;</span> 
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;ENTER&#34;</span> <span class="s2">&#34;messagemode2&#34;</span> <span class="o">//</span> <span class="err">队内聊天</span>
 </span></span><span class="line"><span class="cl"><span class="n">unbind</span> <span class="s2">&#34;y&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;</span><span class="se">\&#34;</span><span class="s2"> &#34;</span><span class="n">messagemode</span><span class="s2">&#34; // 全局聊天</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;-&#34;</span> <span class="s2">&#34;noclip&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;[&#34;</span> <span class="s2">&#34;say_team .clear&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;]&#34;</span> <span class="s2">&#34;say_team .rethrow&#34;</span> 
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">bind</span> <span class="s2">&#34;-&#34;</span> <span class="s2">&#34;noclip&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">bind</span> <span class="s2">&#34;[&#34;</span> <span class="s2">&#34;say_team .clear&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">bind</span> <span class="s2">&#34;]&#34;</span> <span class="s2">&#34;say_team .rethrow&#34;</span> 
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;,&#34;</span>  <span class="s2">&#34;+radialradio&#34;</span>  <span class="o">//</span> <span class="err">快捷聊天轮盘</span> 
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;.&#34;</span>  <span class="s2">&#34;+radialradio2&#34;</span> <span class="o">//</span> <span class="err">快捷聊天轮盘</span> 
@@ -261,13 +275,12 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">viewmodel_offset_z</span> <span class="o">-</span><span class="mf">1.5</span>
 </span></span><span class="line"><span class="cl"><span class="n">viewmodel_presetpos</span> <span class="mi">2</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">donk</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span> 
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">niko</span><span class="p">:</span>
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">CSGO</span><span class="o">-</span><span class="n">a2D4r</span><span class="o">-</span><span class="n">RsQz6</span><span class="o">-</span><span class="n">D5eZx</span><span class="o">-</span><span class="n">GV2PP</span><span class="o">-</span><span class="n">CPfuB</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">yekindar</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span> 
-</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">jamyoung</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">CSjiGndQBvco46M6hcaQvNm9AWnCmfPqA2t9FBybqCsycS</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">小李</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">CSvNi8AJ4auDNYeYHo7cOMnLp7Cth2HaCDpRj68GUDGpmT</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">准星</span><span class="o">-</span><span class="n">byzh</span>
 </span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshaircolor_r</span> <span class="mi">0</span>              <span class="o">//</span> <span class="err">红色分量</span>
@@ -309,7 +322,6 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">cl_grenadecrosshairdelay_decoy</span> <span class="mf">0.75</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">雷达设置</span>
-</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;`&#34;</span>  <span class="s2">&#34;toggleradarscale&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="n">cl_hud_radar_scale</span> <span class="mi">1</span>                <span class="o">//</span> <span class="err">雷达大小</span>
 </span></span><span class="line"><span class="cl"><span class="n">cl_radar_scale</span> <span class="mf">0.35</span>                 <span class="o">//</span> <span class="err">雷达缩放</span>    
 </span></span><span class="line"><span class="cl"><span class="n">cl_radar_rotate</span> <span class="mi">1</span>                   <span class="o">//</span> <span class="err">雷达旋转</span>
@@ -341,10 +353,15 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">rate</span> <span class="mi">786432</span> <span class="o">//</span> <span class="err">游戏最大流量带宽</span>
 </span></span><span class="line"><span class="cl"><span class="n">switchhandsleft</span> <span class="o">//</span> <span class="err">左手持枪</span>
 </span></span><span class="line"><span class="cl"><span class="n">cl_teamid_overhead_fade_near_crosshair</span> <span class="mf">0.75</span> <span class="o">//</span> <span class="err">准星靠近队友</span><span class="n">id时透明</span>
+</span></span><span class="line"><span class="cl"><span class="n">r_show_build_info</span> <span class="mi">0</span> <span class="o">//</span> <span class="err">关闭编译小字</span>
+</span></span><span class="line"><span class="cl"><span class="n">cl_allow_animated_avatars</span> <span class="mi">0</span> <span class="o">//</span> <span class="err">关闭动态头像</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">host_writeconfig</span> <span class="o">//</span> <span class="err">保存配置</span> <span class="err">自动执行</span>
 </span></span><span class="line"><span class="cl"><span class="n">echo</span> <span class="s2">&#34;[CFG] Loaded CS2 autoexec.cfg&#34;</span> <span class="o">//</span> <span class="err">控制台提示</span>
-</span></span></code></pre></div>
+</span></span></code></pre></div><h2 id="跑图自建房cfg">
+<a class="header-anchor" href="#%e8%b7%91%e5%9b%be%e8%87%aa%e5%bb%ba%e6%88%bfcfg"></a>
+跑图自建房cfg
+</h2><p><code>daoju.cfg</code>:</p>
         
         <hr><p>本文2026-01-01首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-01-01</p>]]>
       </description>

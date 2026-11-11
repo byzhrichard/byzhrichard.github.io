@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>X on byzh的博客</title>
-    <link>http://localhost:1313/categories/x/</link>
+    <link>https://byzhrichard.github.io/categories/x/</link>
     <description>Recent content from byzh的博客</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
@@ -12,27 +12,33 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Mon, 25 May 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 01 Nov 2026 00:00:00 +0000</lastBuildDate>
     
     
-    <atom:link href="http://localhost:1313/categories/x/index.xml" rel="self" type="application/rss&#43;xml" />
+    <atom:link href="https://byzhrichard.github.io/categories/x/index.xml" rel="self" type="application/rss&#43;xml" />
     
 
     
     
 
     <item>
-      <title>[x] y</title>
-      <link>http://localhost:1313/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/%E5%93%88%E5%B8%8C%E7%BC%96%E7%A0%81/</link>
-      <pubDate>Mon, 25 May 2026 00:00:00 &#43;0000</pubDate>
+      <title>[x] 冷笑话</title>
+      <link>https://byzhrichard.github.io/post/%E5%8D%81%E4%B8%87%E4%B8%AA%E4%B8%BA%E4%BB%80%E4%B9%88/%E5%86%B7%E7%AC%91%E8%AF%9D/</link>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 &#43;0000</pubDate>
       <author>xxx@example.com (byzh)</author>
-      <guid>http://localhost:1313/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/%E5%93%88%E5%B8%8C%E7%BC%96%E7%A0%81/</guid>
+      <guid>https://byzhrichard.github.io/post/%E5%8D%81%E4%B8%87%E4%B8%AA%E4%B8%BA%E4%BB%80%E4%B9%88/%E5%86%B7%E7%AC%91%E8%AF%9D/</guid>
       <description>
-        <![CDATA[<h1>[x] y</h1><p>作者：byzh（xxx@example.com）</p>
+        <![CDATA[<h1>[x] 冷笑话</h1><p>作者：byzh（xxx@example.com）</p>
         
-          
+          <h2 id="冷笑话">
+<a class="header-anchor" href="#%e5%86%b7%e7%ac%91%e8%af%9d"></a>
+冷笑话
+</h2><p>你知道富士山在哪里吗 -&gt; 在-14和-12之间</p>
+<p>月球撞击地球前, 用什么拦住他 -&gt; 蓝月亮洗衣液</p>
+<p>甲乙丙丁去钓鱼, 为什么丁死了 -&gt; 掉的是沙丁鱼</p>
+<p>甲乙丙丁去搭车, 为什么丁没有上车 -&gt; 卡丁车</p>
         
-        <hr><p>本文2026-05-25首发于<a href='http://localhost:1313/'>byzh的博客</a>，最后修改于2026-05-25</p>]]>
+        <hr><p>本文2026-11-01首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-01</p>]]>
       </description>
       
         <category>x</category>

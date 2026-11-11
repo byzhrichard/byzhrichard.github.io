@@ -12,12 +12,79 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Sat, 17 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 11 Nov 2026 00:00:00 +0000</lastBuildDate>
     
     
     <atom:link href="https://byzhrichard.github.io/post/index.xml" rel="self" type="application/rss&#43;xml" />
     
 
+    
+    
+
+    <item>
+      <title>[小工具] 自动上传github</title>
+      <link>https://byzhrichard.github.io/post/%E8%A3%85%E6%9C%BA%E5%BF%85%E5%A4%87/%E5%B0%8F%E5%B7%A5%E5%85%B7/%E8%87%AA%E5%8A%A8%E4%B8%8A%E4%BC%A0github/</link>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/%E8%A3%85%E6%9C%BA%E5%BF%85%E5%A4%87/%E5%B0%8F%E5%B7%A5%E5%85%B7/%E8%87%AA%E5%8A%A8%E4%B8%8A%E4%BC%A0github/</guid>
+      <description>
+        <![CDATA[<h1>[小工具] 自动上传github</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="bat">
+<a class="header-anchor" href="#bat"></a>
+bat
+</h2><p>无输入:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bat" data-lang="bat"><span class="line"><span class="cl"><span class="k">call</span> git pull --rebase --autostash
+</span></span><span class="line"><span class="cl">git add .
+</span></span><span class="line"><span class="cl">git commit -m &#39;awa&#39;
+</span></span><span class="line"><span class="cl">git push
+</span></span><span class="line"><span class="cl">cmd /k
+</span></span></code></pre></div><p>可输入:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bat" data-lang="bat"><span class="line"><span class="cl"><span class="p">@</span><span class="k">echo</span> off
+</span></span><span class="line"><span class="cl"><span class="k">set</span> <span class="k">/p</span> <span class="s2">&#34;msg=请输入commit信息（直接回车为默认）：&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="k">not</span> <span class="k">defined</span> <span class="nv">msg</span> <span class="k">set</span> <span class="s2">&#34;这个人很懒 什么都没有留下~&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">git pull --rebase --autostash
+</span></span><span class="line"><span class="cl">git add .
+</span></span><span class="line"><span class="cl">git commit -m <span class="s2">&#34;</span><span class="nv">%msg%</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">git push
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">cmd /k
+</span></span></code></pre></div>
+        
+        <hr><p>本文2026-11-11首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-11</p>]]>
+      </description>
+      
+        <category>小工具</category>
+      
+    </item>
+    
+    
+
+    <item>
+      <title>[x] 冷笑话</title>
+      <link>https://byzhrichard.github.io/post/%E5%8D%81%E4%B8%87%E4%B8%AA%E4%B8%BA%E4%BB%80%E4%B9%88/%E5%86%B7%E7%AC%91%E8%AF%9D/</link>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/%E5%8D%81%E4%B8%87%E4%B8%AA%E4%B8%BA%E4%BB%80%E4%B9%88/%E5%86%B7%E7%AC%91%E8%AF%9D/</guid>
+      <description>
+        <![CDATA[<h1>[x] 冷笑话</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="冷笑话">
+<a class="header-anchor" href="#%e5%86%b7%e7%ac%91%e8%af%9d"></a>
+冷笑话
+</h2><p>你知道富士山在哪里吗 -&gt; 在-14和-12之间</p>
+<p>月球撞击地球前, 用什么拦住他 -&gt; 蓝月亮洗衣液</p>
+<p>甲乙丙丁去钓鱼, 为什么丁死了 -&gt; 掉的是沙丁鱼</p>
+<p>甲乙丙丁去搭车, 为什么丁没有上车 -&gt; 卡丁车</p>
+        
+        <hr><p>本文2026-11-01首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-01</p>]]>
+      </description>
+      
+        <category>x</category>
+      
+    </item>
     
     
 
@@ -417,164 +484,6 @@ requirements.txt
 </h2><p>python下载的镜像源</p>
         
         <hr><p>本文2026-09-08首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-09-08</p>]]>
-      </description>
-      
-        <category>Linux</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[forge-1.20.1] 10.标签</title>
-      <link>https://byzhrichard.github.io/post/%E6%B8%B8%E6%88%8F/minecraft/forge-1.20.1/10.%E6%A0%87%E7%AD%BE/</link>
-      <pubDate>Tue, 08 Sep 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/%E6%B8%B8%E6%88%8F/minecraft/forge-1.20.1/10.%E6%A0%87%E7%AD%BE/</guid>
-      <description>
-        <![CDATA[<h1>[forge-1.20.1] 10.标签</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h1 id="标签">
-<a class="header-anchor" href="#%e6%a0%87%e7%ad%be"></a>
-标签
-</h1><h2 id="源码">
-<a class="header-anchor" href="#%e6%ba%90%e7%a0%81"></a>
-源码
-</h2><p><code>BlockTags.java</code></p>
-<h2 id="方块tag">
-<a class="header-anchor" href="#%e6%96%b9%e5%9d%97tag"></a>
-方块tag
-</h2><p><code>com/byzh/diverse_draw/tag/ModBlockTags.java</code>:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">package</span><span class="w"> </span><span class="nn">com.byzh.diverse_draw.tag</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">com.byzh.diverse_draw.DiverseDraw</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">net.minecraft.core.registries.Registries</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">net.minecraft.resources.ResourceLocation</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">net.minecraft.tags.TagKey</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">net.minecraft.world.level.block.Block</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ModBlockTags</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">TagKey</span><span class="o">&lt;</span><span class="n">Block</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ORE_TAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">create</span><span class="p">(</span><span class="s">&#34;ore_tags&#34;</span><span class="p">);;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 修改自源码的 `BlockTags.java`</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">TagKey</span><span class="o">&lt;</span><span class="n">Block</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">pName</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">TagKey</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">Registries</span><span class="p">.</span><span class="na">BLOCK</span><span class="p">,</span><span class="w"> </span><span class="n">ResourceLocation</span><span class="p">.</span><span class="na">fromNamespaceAndPath</span><span class="p">(</span><span class="n">DiverseDraw</span><span class="p">.</span><span class="na">MODID</span><span class="p">,</span><span class="w"> </span><span class="n">pName</span><span class="p">));</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 可以这样创建 forge 命名空间下的 tag, 以达到与其他 mod 联动的效果</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// private static TagKey&lt;Block&gt; createForgeTag(String pName) {</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">//     return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(&#34;forge&#34;, pName));</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// }</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
-</span></span></span></code></pre></div><h2 id="物品tag">
-<a class="header-anchor" href="#%e7%89%a9%e5%93%81tag"></a>
-物品tag
-</h2><p><code>com/byzh/diverse_draw/tag/ModItemTags.java</code>:</p>
-        
-        <hr><p>本文2026-09-08首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-09-08</p>]]>
-      </description>
-      
-        <category>forge-1.20.1</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[Linux] 安装uv</title>
-      <link>https://byzhrichard.github.io/post/linux/%E5%AE%89%E8%A3%85uv/</link>
-      <pubDate>Mon, 07 Sep 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/linux/%E5%AE%89%E8%A3%85uv/</guid>
-      <description>
-        <![CDATA[<h1>[Linux] 安装uv</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h1 id="安装uv">
-<a class="header-anchor" href="#%e5%ae%89%e8%a3%85uv"></a>
-安装uv
-</h1><h4 id="1-进入tmp下载uv">
-<a class="header-anchor" href="#1-%e8%bf%9b%e5%85%a5tmp%e4%b8%8b%e8%bd%bduv"></a>
-1. 进入tmp下载uv
-</h4><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">cd</span> <span class="o">/</span><span class="n">tmp</span>
-</span></span><span class="line"><span class="cl"><span class="n">wget</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">astral</span><span class="o">-</span><span class="n">sh</span><span class="o">/</span><span class="n">uv</span><span class="o">/</span><span class="n">releases</span><span class="o">/</span><span class="n">download</span><span class="o">/</span><span class="mf">0.12</span><span class="o">.</span><span class="mi">9</span><span class="o">/</span><span class="n">uv</span><span class="o">-</span><span class="n">x86_64</span><span class="o">-</span><span class="n">unknown</span><span class="o">-</span><span class="n">linux</span><span class="o">-</span><span class="n">gnu</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">gz</span>
-</span></span></code></pre></div><blockquote>
-<p>官方: <code>wget https://github.com/astral-sh/uv/releases/download/0.12.9/uv-x86_64-unknown-linux-gnu.tar.gz</code></p>
-<p>加速: <code>wget https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/0.12.9/uv-x86_64-unknown-linux-gnu.tar.gz</code></p>
-</blockquote>
-<h4 id="2-解压">
-<a class="header-anchor" href="#2-%e8%a7%a3%e5%8e%8b"></a>
-2. 解压
-</h4><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">tar -zxvf uv-x86_64-unknown-linux-gnu.tar.gz
-</span></span><span class="line"><span class="cl">cd uv-x86_64-unknown-linux-gnu
-</span></span></code></pre></div><blockquote>
-<table>
-  <thead>
-      <tr>
-          <th style="text-align: left"><strong>参数</strong></th>
-          <th style="text-align: left"><strong>全称</strong></th>
-          <th style="text-align: left"><strong>作用</strong></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td style="text-align: left"><code>-z</code></td>
-          <td style="text-align: left"><code>--gzip</code></td>
-          <td style="text-align: left">告诉 tar：这个包是用 <strong>gzip</strong> 压缩的（因为是 <code>.tar.gz</code>）</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>-x</code></td>
-          <td style="text-align: left"><code>--extract</code></td>
-          <td style="text-align: left"><strong>解压/提取</strong>文件（和打包 <code>-c</code> 相对）</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>-v</code></td>
-          <td style="text-align: left"><code>--verbose</code></td>
-          <td style="text-align: left"><strong>显示过程</strong>：把正在解压的文件名打印到终端</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>-f</code></td>
-          <td style="text-align: left"><code>--file</code></td>
-          <td style="text-align: left">指定<strong>文件名</strong>，后面必须紧跟 tar 包名</td>
-      </tr>
-  </tbody>
-</table>
-</blockquote>
-<h4 id="3-移动到-usrlocalbin-下">
-<a class="header-anchor" href="#3-%e7%a7%bb%e5%8a%a8%e5%88%b0-usrlocalbin-%e4%b8%8b"></a>
-3. 移动到 <code>/usr/local/bin</code> 下
-</h4><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo cp uv /usr/local/bin
-</span></span><span class="line"><span class="cl">sudo cp uvx /usr/local/bin
-</span></span></code></pre></div><h4 id="4-检查安装">
-<a class="header-anchor" href="#4-%e6%a3%80%e6%9f%a5%e5%ae%89%e8%a3%85"></a>
-4. 检查安装
-</h4><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">uv --version
-</span></span><span class="line"><span class="cl">uvx --version
-</span></span></code></pre></div><h1 id="sh">
-<a class="header-anchor" href="#sh"></a>
-sh
-</h1><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="cp">#!/bin/bash
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 使用方法: ./install_uv.sh 0.12.9</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 传入参数</span>
-</span></span><span class="line"><span class="cl"><span class="nv">VERSION</span><span class="o">=</span><span class="s2">&#34;</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="nv">0</span><span class="p">.12.9</span><span class="si">}</span><span class="s2">&#34;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="nb">cd</span> /tmp
-</span></span><span class="line"><span class="cl">wget https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>/uv-x86_64-unknown-linux-gnu.tar.gz
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">tar -zxvf uv-x86_64-unknown-linux-gnu.tar.gz
-</span></span><span class="line"><span class="cl"><span class="nb">cd</span> uv-x86_64-unknown-linux-gnu
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">sudo cp uv /usr/local/bin
-</span></span><span class="line"><span class="cl">sudo cp uvx /usr/local/bin
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">uv --version
-</span></span><span class="line"><span class="cl">uvx --version
-</span></span></code></pre></div>
-        
-        <hr><p>本文2026-09-07首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-09-07</p>]]>
       </description>
       
         <category>Linux</category>
