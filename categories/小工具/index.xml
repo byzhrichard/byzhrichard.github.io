@@ -32,18 +32,20 @@
         
           <h2 id="bat">
 <a class="header-anchor" href="#bat"></a>
-bat
+.bat
 </h2><p>无输入:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bat" data-lang="bat"><span class="line"><span class="cl"><span class="k">call</span> git pull --rebase --autostash
 </span></span><span class="line"><span class="cl">git add .
 </span></span><span class="line"><span class="cl">git commit -m &#39;awa&#39;
 </span></span><span class="line"><span class="cl">git push
+</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">cmd /k
 </span></span></code></pre></div><p>可输入:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bat" data-lang="bat"><span class="line"><span class="cl"><span class="p">@</span><span class="k">echo</span> off
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bat" data-lang="bat"><span class="line"><span class="cl">chcp 65001 <span class="p">&gt;</span>nul
+</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">set</span> <span class="k">/p</span> <span class="s2">&#34;msg=请输入commit信息（直接回车为默认）：&#34;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="k">not</span> <span class="k">defined</span> <span class="nv">msg</span> <span class="k">set</span> <span class="s2">&#34;这个人很懒 什么都没有留下~&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="k">not</span> <span class="k">defined</span> <span class="nv">msg</span> <span class="k">set</span> <span class="s2">&#34;msg=这个人很懒 什么都没有留下~&#34;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">git pull --rebase --autostash
 </span></span><span class="line"><span class="cl">git add .

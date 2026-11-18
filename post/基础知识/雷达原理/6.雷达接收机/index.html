@@ -161,6 +161,19 @@
             <li>
               <ul>
                 <li><a href="#1-接收机灵敏度">1. 接收机灵敏度</a></li>
+                <li><a href="#2-工作频带宽度">2. 工作频带宽度</a></li>
+                <li><a href="#3-动态范围">3. 动态范围</a></li>
+                <li><a href="#4-中频选择和滤波特性">4. 中频选择和滤波特性</a></li>
+                <li><a href="#5-工作稳定性和频率稳定度">5. 工作稳定性和频率稳定度</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="#接收机的噪声系数和灵敏度">接收机的噪声系数和灵敏度</a>
+          <ul>
+            <li>
+              <ul>
+                <li><a href="#1-接收机的噪声">1. 接收机的噪声</a></li>
               </ul>
             </li>
           </ul>
@@ -182,7 +195,7 @@
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">224</div>
+    <div>文章</div><div class="sidebar-state-number">227</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
@@ -306,8 +319,8 @@ $$<ul>
   <tbody>
       <tr>
           <td>$P_d$</td>
-          <td>发现概率</td>
-          <td>有目标 → 检出目标</td>
+          <td><strong>发现概率</strong></td>
+          <td><strong>有目标 → 检出目标</strong></td>
       </tr>
       <tr>
           <td>$1−P_d$</td>
@@ -316,8 +329,8 @@ $$<ul>
       </tr>
       <tr>
           <td>$P_{fa}$</td>
-          <td>虚警概率</td>
-          <td>无目标 → 误判有目标</td>
+          <td><strong>虚警概率</strong></td>
+          <td><strong>无目标 → 误判有目标</strong></td>
       </tr>
       <tr>
           <td>$1−P_{fa}$</td>
@@ -383,6 +396,45 @@ $$<h5 id="22-agc">
 <a class="header-anchor" href="#1-%e6%8e%a5%e6%94%b6%e6%9c%ba%e7%81%b5%e6%95%8f%e5%ba%a6"></a>
 1. 接收机灵敏度
 </h4><p>最小可检测信号功率 $S_{i\;min}$ 是在一定 $P_{fa}$ 和 一定 $P_d$ 条件下的最小的可检测信号功率 $S_i$</p>
+<p>一般的接收机灵敏度范围: <code>-120 ~ -140 dBW</code></p>
+<blockquote>
+<p>换成毫瓦就是<code>-90 ~ -110 dBmW</code>, 因为毫大了30dB</p>
+</blockquote>
+<h4 id="2-工作频带宽度">
+<a class="header-anchor" href="#2-%e5%b7%a5%e4%bd%9c%e9%a2%91%e5%b8%a6%e5%ae%bd%e5%ba%a6"></a>
+2. 工作频带宽度
+</h4><p>第一种说法: 一般就是接收机带宽, 单位Hz</p>
+<p>第二张说法: 百分比说法 ($f_R/\Delta f_R$)</p>
+<h4 id="3-动态范围">
+<a class="header-anchor" href="#3-%e5%8a%a8%e6%80%81%e8%8c%83%e5%9b%b4"></a>
+3. 动态范围
+</h4><p>动态范围=最大值/最小值</p>
+<p>$D=S_{i\;max}/S_{i\;min}$</p>
+<p>$D=10\lg(S_{i\;max}/S_{i\;min})$ -&gt; 动态范围: <code>80 ~ 120</code> dB</p>
+<h4 id="4-中频选择和滤波特性">
+<a class="header-anchor" href="#4-%e4%b8%ad%e9%a2%91%e9%80%89%e6%8b%a9%e5%92%8c%e6%bb%a4%e6%b3%a2%e7%89%b9%e6%80%a7"></a>
+4. 中频选择和滤波特性
+</h4>$$
+h(t)=Ks^*(t_0-t)
+\\
+H(w)=KS^*(w)e^{-j\omega t_0}
+\\
+H(f)=KS^*(f)e^{-j2\pi f t_0}
+$$<h4 id="5-工作稳定性和频率稳定度">
+<a class="header-anchor" href="#5-%e5%b7%a5%e4%bd%9c%e7%a8%b3%e5%ae%9a%e6%80%a7%e5%92%8c%e9%a2%91%e7%8e%87%e7%a8%b3%e5%ae%9a%e5%ba%a6"></a>
+5. 工作稳定性和频率稳定度
+</h4><p>工作稳定性: 接收机在各种环境下, 各项参数会不会发生变化</p>
+<h2 id="接收机的噪声系数和灵敏度">
+<a class="header-anchor" href="#%e6%8e%a5%e6%94%b6%e6%9c%ba%e7%9a%84%e5%99%aa%e5%a3%b0%e7%b3%bb%e6%95%b0%e5%92%8c%e7%81%b5%e6%95%8f%e5%ba%a6"></a>
+接收机的噪声系数和灵敏度
+</h2><h4 id="1-接收机的噪声">
+<a class="header-anchor" href="#1-%e6%8e%a5%e6%94%b6%e6%9c%ba%e7%9a%84%e5%99%aa%e5%a3%b0"></a>
+1. 接收机的噪声
+</h4><p>噪声来源:</p>
+<ul>
+<li>电阻热噪声</li>
+<li>天线噪声</li>
+</ul>
 </div>
     <footer class="article-footer"><ul class="article-category-list"><li class="article-tag-list-item" data-aos="zoom-in">
     <a
@@ -443,10 +495,10 @@ $$<h5 id="22-agc">
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;179.2k</span
+          >&nbsp;182.1k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;08:04</span>
+        <span class="icon-coffee">&nbsp;08:13</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -496,6 +548,19 @@ $$<h5 id="22-agc">
             <li>
               <ul>
                 <li><a href="#1-接收机灵敏度">1. 接收机灵敏度</a></li>
+                <li><a href="#2-工作频带宽度">2. 工作频带宽度</a></li>
+                <li><a href="#3-动态范围">3. 动态范围</a></li>
+                <li><a href="#4-中频选择和滤波特性">4. 中频选择和滤波特性</a></li>
+                <li><a href="#5-工作稳定性和频率稳定度">5. 工作稳定性和频率稳定度</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="#接收机的噪声系数和灵敏度">接收机的噪声系数和灵敏度</a>
+          <ul>
+            <li>
+              <ul>
+                <li><a href="#1-接收机的噪声">1. 接收机的噪声</a></li>
               </ul>
             </li>
           </ul>
@@ -517,7 +582,7 @@ $$<h5 id="22-agc">
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">224</div>
+    <div>文章</div><div class="sidebar-state-number">227</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>

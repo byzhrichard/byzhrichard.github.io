@@ -151,6 +151,11 @@
         <li><a href="#路由算法与路由协议">路由算法与路由协议</a></li>
         <li><a href="#传输层与udp">传输层与UDP</a></li>
         <li><a href="#tcp连接管理">TCP连接管理</a></li>
+        <li><a href="#tcp-流量控制与拥塞控制">TCP 流量控制与拥塞控制</a></li>
+        <li><a href="#应用层与dns">应用层与DNS</a></li>
+        <li><a href="#文件传输协议ftp-与-电子邮件">文件传输协议FTP 与 电子邮件</a></li>
+        <li><a href="#万维网www-与-http">万维网WWW 与 HTTP</a></li>
+        <li><a href="#综合-输入网址之后">综合: 输入网址之后</a></li>
       </ul>
     </li>
   </ul>
@@ -168,7 +173,7 @@
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">224</div>
+    <div>文章</div><div class="sidebar-state-number">227</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
@@ -846,16 +851,16 @@ IP地址与子网划分
 <h2 id="arp-dhcp-icmp-ipv6">
 <a class="header-anchor" href="#arp-dhcp-icmp-ipv6"></a>
 ARP, DHCP, ICMP, IPv6
-</h2><p>IP地址是网络层的逻辑地址, 但真正在链路上发帧用的是MAC地址</p>
-<p>地址解析协议ARP: 已知IP地址, 找MAC</p>
+</h2><p><strong>IP地址是网络层的逻辑地址, 但真正在链路上发帧用的是MAC地址</strong></p>
+<p>地址解析协议<strong>ARP</strong>: 已知IP地址, 找MAC</p>
 <ul>
 <li>主机A要给<strong>同一网络</strong>里的主机B发数据</li>
 <li>先查自己的ARP高速缓存, 如果没有就广播一个ARP请求</li>
 <li>当B收到后, 单播回拨自己的MAC地址, A把结果存入缓存</li>
 </ul>
-<p>IP地址始终不变, MAC地址每经过一个路由器就换一次:</p>
+<p><strong>IP地址始终不变, MAC地址每经过一个路由器就换一次</strong>:</p>
 <p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261031132519944.png" alt="image-20261031132519944"></p>
-<p>动态主机配置协议DHCP: 主机的IP地址从哪来</p>
+<p>动态主机配置协议<strong>DHCP</strong>: 主机的IP地址从哪来</p>
 <ul>
 <li>DHCP基于UDP, 客户端端口68, 服务器端口67</li>
 <li>一开始还没有IP地址, 所以IP先全0</li>
@@ -874,7 +879,7 @@ ARP, DHCP, ICMP, IPv6
 <blockquote>
 <p>traceroute利用TTL, 依次对每个路由器发个TTL=i的数据报, 若TTL减到0, 就会在该路由器回一个ICMP时间超过报文</p>
 </blockquote>
-<p>网络地址转换NAT:</p>
+<p>网络地址转换<strong>NAT</strong>:</p>
 <ul>
 <li>IPv4约43亿个地址, 早已分配完</li>
 <li>NAT让内网的许多主机共享一个公网IP</li>
@@ -1045,7 +1050,184 @@ TCP连接管理
 <p>第三次握手的ACK: 可以携带数据, 如果不带数据就不消耗序号</p>
 <p>因为服务器在第二次握手时就要分配资源, 所以容易收到SYN洪泛攻击 (大量伪造的SYN)</p>
 </blockquote>
-<p><strong>释放连接</strong>要4次握手:</p>
+<p><strong>释放连接</strong>要4次挥手:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112202923258.png" alt="image-20261112202923258"></p>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112203113942.png" alt="image-20261112203113942"></p>
+</blockquote>
+<h2 id="tcp-流量控制与拥塞控制">
+<a class="header-anchor" href="#tcp-%e6%b5%81%e9%87%8f%e6%8e%a7%e5%88%b6%e4%b8%8e%e6%8b%a5%e5%a1%9e%e6%8e%a7%e5%88%b6"></a>
+TCP 流量控制与拥塞控制
+</h2><p>TCP的滑动窗口:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112203415082.png" alt="image-20261112203415082"></p>
+<p>接收方采用<code>累计确认</code>: 只确认按序到达的最后一个字节</p>
+<p>超时重传时间RTO:</p>
+<ul>
+<li>加权平均的平滑往返时间<strong>RTTs</strong></li>
+<li>RTT的偏差<strong>RTTd</strong></li>
+<li>RTO=RTTs+4*RTTd</li>
+</ul>
+<blockquote>
+<p>重传过的报文段的RTT样本不使用 -&gt; Karn算法</p>
+</blockquote>
+<p>流量控制: 让发送方别发的太快</p>
+<ul>
+<li>接收方在确认报文的窗口字段里告诉发送方: 自己的<strong>接收窗口rwnd</strong>还剩多少</li>
+<li>发送窗口&lt;=rwnd</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112203920564.png" alt="image-20261112203920564"></p>
+<p>拥塞控制vs流量控制:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112205501006.png" alt="image-20261112205501006"></p>
+<p><strong>拥塞窗口cwnd</strong>:</p>
+<ul>
+<li>发送窗口=min(rwnd,cwnd)</li>
+</ul>
+<p>拥塞控制的四个算法:</p>
+<ul>
+<li>慢开始</li>
+<li>拥塞避免</li>
+<li>快重传</li>
+<li>快恢复</li>
+</ul>
+<p>慢开始:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112205715320.png" alt="image-20261112205715320"></p>
+<p>拥塞避免: (超时时, 阈值设为一半)</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112205801840.png" alt="image-20261112205801840"></p>
+<p>快重传: (有时只是个别报文段丢了, 网络并没有拥塞)</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112210633270.png" alt="image-20261112210633270"></p>
+<p>快恢复:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112210713663.png" alt="image-20261112210713663"></p>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112210804643.png" alt="image-20261112210804643"></p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112210935864.png" alt="image-20261112210935864"></p>
+</blockquote>
+<h2 id="应用层与dns">
+<a class="header-anchor" href="#%e5%ba%94%e7%94%a8%e5%b1%82%e4%b8%8edns"></a>
+应用层与DNS
+</h2><p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112211045145.png" alt="image-20261112211045145"></p>
+<p>域名系统DNS: 互联网的电话簿</p>
+<ul>
+<li>运行在UDP上, 端口53</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112211141727.png" alt="image-20261112211141727"></p>
+<p>域名的层次结构:</p>
+<ul>
+<li>从右往左, 级别越来越低</li>
+<li><strong>顶级域名</strong>有国家的也有通用的</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112213232540.png" alt="image-20261112213232540"></p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112213350342.png" alt="image-20261112213350342"></p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112213402841.png" alt="image-20261112213402841"></p>
+<p>主机查询域名:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/PixPin_2026-11-12_21-35-46.gif" alt="PixPin_2026-11-12_21-35-46"></p>
+<p>主机和域名服务器都有高速缓存:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112213652955.png" alt="image-20261112213652955"></p>
+<h2 id="文件传输协议ftp-与-电子邮件">
+<a class="header-anchor" href="#%e6%96%87%e4%bb%b6%e4%bc%a0%e8%be%93%e5%8d%8f%e8%ae%aeftp-%e4%b8%8e-%e7%94%b5%e5%ad%90%e9%82%ae%e4%bb%b6"></a>
+文件传输协议FTP 与 电子邮件
+</h2><p>文件传输协议FTP:</p>
+<ul>
+<li>基于TCP</li>
+<li>控制连接:
+<ul>
+<li>服务器端口21, 整个会话一直保持</li>
+<li>传输命令与应答</li>
+</ul>
+</li>
+<li>数据连接:
+<ul>
+<li>每穿一个文件就建立一次连接, 传完就关闭</li>
+</ul>
+</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112215250699.png" alt="image-20261112215250699"></p>
+<p>主动模式: 服务器用20端口主动连接客户端</p>
+<p>被动模式: 服务器打开一个临时端口, 等待客户端来连接</p>
+<p>电子邮件系统:</p>
+<ul>
+<li>用户代理: 客户端</li>
+<li>邮件服务器</li>
+<li>邮件协议</li>
+</ul>
+<p>发送邮件用 简单邮件传送协议SMTP
+读取邮件用 POP3, IMAP</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/PixPin_2026-11-12_21-35-46-1794491777201-2.gif" alt="PixPin_2026-11-12_21-35-46"></p>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112215642952.png" alt="image-20261112215642952"></p>
+</blockquote>
+<p>SMTP只能穿7位ASCII文本, 不能穿中文, 图片, 附件 -&gt; 解决方法MIME</p>
+<p>通用互联网邮件扩充<strong>MIME</strong>:</p>
+<ul>
+<li>添加了新的首部</li>
+<li>定义了各种内容类型</li>
+<li>把二进制数据编码成ASCII (例如Base64-&gt;ASCII)</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112215933408.png" alt="image-20261112215933408"></p>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112220110972.png" alt="image-20261112220110972"></p>
+</blockquote>
+<h2 id="万维网www-与-http">
+<a class="header-anchor" href="#%e4%b8%87%e7%bb%b4%e7%bd%91www-%e4%b8%8e-http"></a>
+万维网WWW 与 HTTP
+</h2><p>万维网是由无数相互链接的网页组成的信息空间, 每个资源用统一资源定位符URL标识</p>
+<p>万维网的格式: <code>协议</code> + <code>://</code> + <code>主机:端口</code> + <code>/</code> + <code>路径</code></p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112221156421.png" alt="image-20261112221156421"></p>
+<p>超文本传输协议HTTP: 浏览器与服务器之间</p>
+<ul>
+<li>基于TCP, 服务器端口80</li>
+<li>HTTP是无状态的, 服务器认不出来 -&gt; 同一个请求发两次, 得到的结果是一样的</li>
+</ul>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112221425834.png" alt="image-20261112221425834"></p>
+</blockquote>
+<p>HTTP/1.0 用非持续连接: 每请求一个对象, 就要新建一次TCP连接
+(网页里有10张png就要建立11次连接: 1个HTML+10张png)</p>
+<p>HTTP/1.1 用持续连接: 响应发完后连接不关闭, 还能配合流水线使用</p>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261112221746977.png" alt="image-20261112221746977"></p>
+</blockquote>
+<p>HTTP报文:</p>
+<ul>
+<li>请求报文</li>
+<li>响应报文</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261113113227391.png" alt="image-20261113113227391"></p>
+<p>状态码:</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261113113252676.png" alt="image-20261113113252676"></p>
+<p>Cookie: 让无状态的HTTP记住你</p>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261113113339587.png" alt="image-20261113113339587"></p>
+<p>代理服务器/万维网高速缓存:</p>
+<ul>
+<li>把最近请求过的对象存过一份</li>
+<li>下次有人访问同样的, 直接由代理服务器返回, 不用再访问源服务器</li>
+</ul>
+<p>HTTPS:</p>
+<ul>
+<li>HTTPS = HTTP + TLS</li>
+<li>端口443</li>
+</ul>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261113113557283.png" alt="image-20261113113557283"></p>
+<h2 id="综合-输入网址之后">
+<a class="header-anchor" href="#%e7%bb%bc%e5%90%88-%e8%be%93%e5%85%a5%e7%bd%91%e5%9d%80%e4%b9%8b%e5%90%8e"></a>
+综合: 输入网址之后
+</h2><p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261113113946093.png" alt="image-20261113113946093"></p>
+<ul>
+<li><strong>拿到本机IP地址</strong>: 主机广播 <code>DHCP报文</code>, 从 DHCP服务器 拿到自己的IP地址, 子网掩码, 默认网关, 本地DNS服务器地址</li>
+<li><strong>找到网关</strong>: 主机不知道网关的MAC地址, 广播一个<code>ARP请求</code>, 网关回复自己的MAC地址</li>
+<li><strong>域名解析</strong>: 主机把DNS查询装进UDP(目的端口53), 发给本地DNS服务器</li>
+<li>[本地DNS服务器经过迭代查询, 查到对应的IP地址返回给电脑]</li>
+<li><strong>建立TCP连接</strong>: 浏览器用一个短暂端口50000向服务器的80端口发起三次握手</li>
+<li><strong>发送HTTP请求</strong>: 浏览器发出 GET请求报文, 经过TCP和IP的封装后, 经过一个个路由器到达服务器, 服务器返回HTTP响应(状态码200), 带回网页的HTML</li>
+<li>[浏览器发现HTML里还有图片和脚本, 就通过这条连接继续请求]</li>
+<li>[用完后, 四次挥手, 取消连接]</li>
+</ul>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261113115938297.png" alt="image-20261113115938297"></p>
+</blockquote>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261113120048588.png" alt="image-20261113120048588"></p>
+</blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/%E8%A7%86%E9%A2%91-%E4%B8%80%E5%B0%8F%E6%97%B6%E9%80%9F%E9%80%9A/image-20261113120120516.png" alt="image-20261113120120516"></p>
 </div>
     <footer class="article-footer"><ul class="article-category-list"><li class="article-tag-list-item" data-aos="zoom-in">
     <a
@@ -1076,15 +1258,15 @@ TCP连接管理
       </div><div class="article-nav-link-wrap right"><img
               data-src="/byzh/image1.webp"
               data-sizes="auto"
-              alt="[x] 冷笑话"
+              alt="[十万个为什么] 冷笑话"
               class="lazyload"
             /><a
           href="/post/%E5%8D%81%E4%B8%87%E4%B8%AA%E4%B8%BA%E4%BB%80%E4%B9%88/%E5%86%B7%E7%AC%91%E8%AF%9D/"
-          aria-label="后一篇:[x] 冷笑话"
-          title="后一篇:[x] 冷笑话"
+          aria-label="后一篇:[十万个为什么] 冷笑话"
+          title="后一篇:[十万个为什么] 冷笑话"
         ></a>
         <div class="article-nav-caption">后一篇</div>
-        <h3 class="article-nav-title">[x] 冷笑话</h3>
+        <h3 class="article-nav-title">[十万个为什么] 冷笑话</h3>
       </div></nav></article></section>
         </div><footer id="footer" aria-label="Site footer">
   <div style="width: 100%; overflow: hidden">
@@ -1106,10 +1288,10 @@ TCP连接管理
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;179.2k</span
+          >&nbsp;182.1k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;08:04</span>
+        <span class="icon-coffee">&nbsp;08:13</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -1149,6 +1331,11 @@ TCP连接管理
         <li><a href="#路由算法与路由协议">路由算法与路由协议</a></li>
         <li><a href="#传输层与udp">传输层与UDP</a></li>
         <li><a href="#tcp连接管理">TCP连接管理</a></li>
+        <li><a href="#tcp-流量控制与拥塞控制">TCP 流量控制与拥塞控制</a></li>
+        <li><a href="#应用层与dns">应用层与DNS</a></li>
+        <li><a href="#文件传输协议ftp-与-电子邮件">文件传输协议FTP 与 电子邮件</a></li>
+        <li><a href="#万维网www-与-http">万维网WWW 与 HTTP</a></li>
+        <li><a href="#综合-输入网址之后">综合: 输入网址之后</a></li>
       </ul>
     </li>
   </ul>
@@ -1166,7 +1353,7 @@ TCP连接管理
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">224</div>
+    <div>文章</div><div class="sidebar-state-number">227</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>

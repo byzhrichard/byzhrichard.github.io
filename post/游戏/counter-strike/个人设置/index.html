@@ -140,6 +140,7 @@
     <li>
       <ul>
         <li><a href="#设置">设置</a></li>
+        <li><a href="#高级视频设置">高级视频设置</a></li>
         <li><a href="#autoexeccfg">autoexec.cfg</a></li>
         <li><a href="#跑图自建房cfg">跑图自建房cfg</a></li>
       </ul>
@@ -159,7 +160,7 @@
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">224</div>
+    <div>文章</div><div class="sidebar-state-number">227</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
@@ -261,6 +262,21 @@
 <li>勾选 -&gt; 禁用全屏优化 (./bin/win64/cs2.exe)</li>
 <li>nvidia reflex低延迟 -&gt; 启用</li>
 </ul>
+<h2 id="高级视频设置">
+<a class="header-anchor" href="#%e9%ab%98%e7%ba%a7%e8%a7%86%e9%a2%91%e8%ae%be%e7%bd%ae"></a>
+高级视频设置
+</h2><ul>
+<li>抗锯齿 - 8x</li>
+<li>全局阴影 - 高</li>
+<li>动态阴影 - 全部</li>
+<li>细节 - 低</li>
+<li>过滤模式 - 三线性</li>
+<li>光影 - 低</li>
+<li>粒子 - 低</li>
+<li>环境光 - 中</li>
+<li>动态 - 品质</li>
+<li>超级分辨率 - 禁用</li>
+</ul>
 <h2 id="autoexeccfg">
 <a class="header-anchor" href="#autoexeccfg"></a>
 autoexec.cfg
@@ -276,7 +292,7 @@ autoexec.cfg
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="o">//</span> <span class="mi">4</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1280</span><span class="o">*</span><span class="mi">960</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">鼠标灵敏度</span>
-</span></span><span class="line"><span class="cl"><span class="n">sensitivity</span> <span class="mf">0.45</span> <span class="o">//</span> <span class="mi">1600</span><span class="o">*</span><span class="mf">0.45</span> <span class="o">=</span> <span class="mi">800</span><span class="o">*</span><span class="mf">0.90</span>
+</span></span><span class="line"><span class="cl"><span class="n">sensitivity</span> <span class="mf">0.55</span> <span class="o">//</span> <span class="mi">1600</span><span class="o">*</span><span class="mf">0.55</span> <span class="o">=</span> <span class="mi">800</span><span class="o">*</span><span class="mf">1.1</span>
 </span></span><span class="line"><span class="cl"><span class="n">zoom_sensitivity_ratio</span> <span class="mi">1</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">按键绑定</span>
@@ -286,7 +302,7 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;x&#34;</span> <span class="s2">&#34;slot6&#34;</span> <span class="o">//</span> <span class="err">雷</span> 
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;q&#34;</span> <span class="s2">&#34;slot11&#34;</span> <span class="o">//</span> <span class="err">电击枪</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;l&#34;</span> <span class="s2">&#34;slot12&#34;</span> <span class="o">//</span> <span class="err">治疗剂</span>
+</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;n&#34;</span> <span class="s2">&#34;slot12&#34;</span> <span class="o">//</span> <span class="err">治疗剂</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;MOUSE3&#34;</span> <span class="s2">&#34;player_ping&#34;</span> <span class="o">//</span> <span class="err">按下滚轮</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;MWHEELUP&#34;</span> <span class="s2">&#34;player_ping&#34;</span> <span class="o">//</span> <span class="err">滚轮向上</span>
@@ -321,8 +337,8 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">unbind</span> <span class="s2">&#34;F7&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="n">unbind</span> <span class="s2">&#34;F8&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;F7&#34;</span> <span class="s2">&#34;say_team nice shot! 好枪! Хороший пистолет!&#34;</span> 
-</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;F8&#34;</span> <span class="s2">&#34;say_team nice try! 可惜! жаль! เสียดายมาก! ざんねん! 아쉽다! Tiếc quá!&#34;</span> 
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">bind</span> <span class="s2">&#34;F7&#34;</span> <span class="s2">&#34;say_team nice shot! 好枪! Хороший пистолет!&#34;</span> 
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">bind</span> <span class="s2">&#34;F8&#34;</span> <span class="s2">&#34;say_team nice try! 可惜! жаль! เสียดายมาก! ざんねん! 아쉽다! Tiếc quá!&#34;</span> 
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">持枪视角</span><span class="p">(</span><span class="n">niko</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">viewmodel_fov</span> <span class="mi">68</span>
@@ -331,12 +347,7 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">viewmodel_offset_z</span> <span class="o">-</span><span class="mf">1.5</span>
 </span></span><span class="line"><span class="cl"><span class="n">viewmodel_presetpos</span> <span class="mi">2</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">niko</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">CSGO</span><span class="o">-</span><span class="n">a2D4r</span><span class="o">-</span><span class="n">RsQz6</span><span class="o">-</span><span class="n">D5eZx</span><span class="o">-</span><span class="n">GV2PP</span><span class="o">-</span><span class="n">CPfuB</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">jamyoung</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">CSjiGndQBvco46M6hcaQvNm9AWnCmfPqA2t9FBybqCsycS</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">小李</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">CSvNi8AJ4auDNYeYHo7cOMnLp7Cth2HaCDpRj68GUDGpmT</span>
+</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">准星</span><span class="o">-</span><span class="n">byzh</span>
 </span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshaircolor_r</span> <span class="mi">0</span>              <span class="o">//</span> <span class="err">红色分量</span>
@@ -414,6 +425,15 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">host_writeconfig</span> <span class="o">//</span> <span class="err">保存配置</span> <span class="err">自动执行</span>
 </span></span><span class="line"><span class="cl"><span class="n">echo</span> <span class="s2">&#34;[CFG] Loaded CS2 autoexec.cfg&#34;</span> <span class="o">//</span> <span class="err">控制台提示</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">niko</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl"><span class="n">CSGO</span><span class="o">-</span><span class="n">a2D4r</span><span class="o">-</span><span class="n">RsQz6</span><span class="o">-</span><span class="n">D5eZx</span><span class="o">-</span><span class="n">GV2PP</span><span class="o">-</span><span class="n">CPfuB</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">jamyoung</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">CSjiGndQBvco46M6hcaQvNm9AWnCmfPqA2t9FBybqCsycS</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">小李</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">CSvNi8AJ4auDNYeYHo7cOMnLp7Cth2HaCDpRj68GUDGpmT</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">路人</span><span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">CSWDYQU2idQkna3EUO9yfA8djGnrN2OejNybTjN9nNeShk</span>
 </span></span></code></pre></div><h2 id="跑图自建房cfg">
 <a class="header-anchor" href="#%e8%b7%91%e5%9b%be%e8%87%aa%e5%bb%ba%e6%88%bfcfg"></a>
 跑图自建房cfg
@@ -538,10 +558,10 @@ autoexec.cfg
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;179.2k</span
+          >&nbsp;182.1k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;08:04</span>
+        <span class="icon-coffee">&nbsp;08:13</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -570,6 +590,7 @@ autoexec.cfg
     <li>
       <ul>
         <li><a href="#设置">设置</a></li>
+        <li><a href="#高级视频设置">高级视频设置</a></li>
         <li><a href="#autoexeccfg">autoexec.cfg</a></li>
         <li><a href="#跑图自建房cfg">跑图自建房cfg</a></li>
       </ul>
@@ -589,7 +610,7 @@ autoexec.cfg
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">224</div>
+    <div>文章</div><div class="sidebar-state-number">227</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
@@ -756,7 +777,7 @@ autoexec.cfg
           author: "byzh",
           title: "[Counter-Strike] 个人设置",
           url: "https:\/\/byzhrichard.github.io\/post\/%E6%B8%B8%E6%88%8F\/counter-strike\/%E4%B8%AA%E4%BA%BA%E8%AE%BE%E7%BD%AE\/",
-          description: "\r设置\r勾选 -\u0026gt; 禁用全屏优化 (.\/bin\/win64\/cs2.exe) nvidia reflex低延迟 -\u0026gt; 启用 autoexec.cfg\rD:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg\nbinddefaults: 还原所有按键绑定 key_listboundkeys: 显示所有按键绑定 exec autoexec.cfg: 在局内控制台使用, 可以自动使用更新后的cfg dpi为800代表鼠标移动一英寸, 鼠标就移动800个像素点 …",
+          description: "\r设置\r勾选 -\u0026gt; 禁用全屏优化 (.\/bin\/win64\/cs2.exe) nvidia reflex低延迟 -\u0026gt; 启用 高级视频设置\r抗锯齿 - 8x 全局阴影 - 高 动态阴影 - 全部 细节 - 低 过滤模式 - 三线性 光影 - 低 粒子 - 低 环境光 - 中 动态 - 品质 超级分辨率 - 禁用 autoexec.cfg\rD:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg\n",
           cover: "https:\/\/byzhrichard.github.io\/images\/banner.webp",
         };
       </script><script src="/js/insert_highlight.js" integrity="" crossorigin="anonymous" data-pjax ></script><script src="/js/tabs.js" integrity="" crossorigin="anonymous" data-pjax defer></script><script type="module" data-pjax>const PhotoSwipeLightbox = (await safeImport("https:\/\/npm.webcache.cn\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js", "sha384-DiL6M\/gG\u002bwmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF\/N6lrZi\/")).default;const initPswp = (gallery, children) => {
