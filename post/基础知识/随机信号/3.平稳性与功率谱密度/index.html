@@ -139,7 +139,13 @@
   <ul>
     <li>
       <ul>
-        <li></li>
+        <li><a href="#平稳性">平稳性</a></li>
+        <li><a href="#严格平稳性">严格平稳性</a></li>
+        <li><a href="#广义平稳性">广义平稳性</a></li>
+        <li><a href="#自相关函数与自协方差函数">自相关函数与自协方差函数</a></li>
+        <li><a href="#互相关函数与互协方差函数">互相关函数与互协方差函数</a></li>
+        <li><a href="#傅里叶变换">傅里叶变换</a></li>
+        <li><a href="#随机信号的功率谱密度">随机信号的功率谱密度</a></li>
       </ul>
     </li>
   </ul>
@@ -157,12 +163,12 @@
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">227</div>
+    <div>文章</div><div class="sidebar-state-number">229</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
     <div class="sidebar-state-number">
-      34
+      35
     </div>
   </a>
   <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
@@ -252,10 +258,161 @@
       >2026-11-17</time
     >
   </span></div>
-</div><div class="hr-line"></div><div class="e-content article-entry" itemprop="articleBody"><h2 id="">
-<a class="header-anchor" href="#"></a>
-
-</h2></div>
+</div><div class="hr-line"></div><div class="e-content article-entry" itemprop="articleBody"><h2 id="平稳性">
+<a class="header-anchor" href="#%e5%b9%b3%e7%a8%b3%e6%80%a7"></a>
+平稳性
+</h2><p>平稳性: 随机信号的某些统计特性对于参量值&quot;稳定不变&quot;的性质
+(一般只讨论<strong>参量值 $t$</strong> 的变化)</p>
+<ul>
+<li>$f(x;t) = f(x;t+\Delta t) = f(x)$ -&gt; 一维概率分布函数平稳</li>
+<li>$m(t) = m(t+\Delta t) = \mathrm{Const}$ -&gt; 均值函数平稳</li>
+<li>$R(t_1,t_2) = R(t_1+\Delta t,t_2+\Delta t)$ -&gt; 自相关函数平稳</li>
+</ul>
+<h2 id="严格平稳性">
+<a class="header-anchor" href="#%e4%b8%a5%e6%a0%bc%e5%b9%b3%e7%a8%b3%e6%80%a7"></a>
+严格平稳性
+</h2><p>严格平稳性: 随机信号$\{X(t),t\in T\}$，如果其任意$n$维概率分布函数具有下述<strong>移动不变性</strong>成立
+(移动不变性: 任取$t_1,t_2,\dots,t_n\in T$与$x_1,x_2,\dots,x_n\in \mathbb{R}^n$，对于满足$t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t\in T$的任意$\Delta t$值，始终有 $F(x_1,x_2,\dots,x_n;t_1,t_2,\dots,t_n) = F(x_1,x_2,\dots,x_n;t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t)$)</p>
+<p>严格平稳随机信号的性质:</p>
+<ul>
+<li>其一维概率分布函数与时间t无关: $F(x;t)=F(x;t+\Delta t)=F(x)$
+(其概率密度函数与均值也与时间t无关)</li>
+<li>其二维概率密度函数与两时刻无关, 只与<strong>两时刻的相对差</strong>有关
+($F(x_1,x_2;t_1,t_2) = F(x_1,x_2;\tau)$)
+($f(x_1,x_2;t_1,t_2) = f(x_1,x_2;\tau)$)
+($R(t_1,t_2) = R(t_1+\Delta t,t_2+\Delta t) = R(\tau)$)
+($C(t_1,t_2) = R(t_1,t_2)-m(t_1)m(t_2) = R(\tau)-m^2 = C(\tau)$)</li>
+</ul>
+<p>严格平稳的判定: (<strong>证伪</strong>)</p>
+<ul>
+<li>若 $X(t)$ 为严格平稳的，则 $E\left[X^k(t)\right]$ 与时间 $t$ 无关，$k$ 为任意正整数</li>
+</ul>
+<p><strong>联合严格平稳性</strong>: 两个随机信号 $\{X(t),t\in T\}$ 和 $\{Y(t),t\in T\}$ 如果其任意 $n+m$ 维联合概率分布函数具有下述的移动不变性：任取 $t_1,t_2,\dots,t_n\in T$ 与 $x_1,x_2,\dots,x_n\in \mathbb{R}^n$ 以及 $s_1,s_2,\dots,s_m\in T$ 与 $y_1,y_2,\dots,y_m\in \mathbb{R}^m$，对于满足 $t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t\in T$ 与 $s_1+\Delta t,s_2+\Delta t,\dots,s_m+\Delta t\in T$ 的任意 $\Delta t$ 值，始终有 $F_{XY}\big(x_1,x_2,\dots,x_n;y_1,y_2,\dots,y_m;t_1,t_2,\dots,t_n;s_1,s_2,\dots,s_m\big)=F_{XY}\big(x_1,x_2,\dots,x_n;y_1,y_2,\dots,y_m;t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t;s_1+\Delta t,s_2+\Delta t,\dots,s_m+\Delta t\big)$ 成立，则称 $X(t)$ 与 $Y(t)$ 具有联合严格平稳性 -&gt; 总之就是与时间无关</p>
+<ul>
+<li>概率分布函数和概率密度函数与时间无关</li>
+<li>互相关函数与两时刻的相对差有关</li>
+</ul>
+<h2 id="广义平稳性">
+<a class="header-anchor" href="#%e5%b9%bf%e4%b9%89%e5%b9%b3%e7%a8%b3%e6%80%a7"></a>
+广义平稳性
+</h2><p>随机信号 $\{X(t),t\in T\}$，如果其均值和相关函数存在，并且满足:</p>
+<ul>
+<li><strong>均值为常数 -&gt; $E[X(t)] = m = \mathrm{Const}$</strong></li>
+<li><strong>相关函数与两时刻 $(t_1,t_2)$ 的绝对值无关，只与相对差 $\tau = t_1-t_2$ 有关 -&gt; $R(t_1,t_2)=R(\tau)$</strong></li>
+<li><strong>$R(0)<\infty$</strong></li>
+</ul>
+<blockquote>
+<p>若严格平稳随机信号的均方值有界, 则该信号也是广义平稳的</p>
+<p>广义平稳随机信号不一定是严格平稳的</p>
+<p>但在正态高斯过程中, 二者是等价的</p>
+</blockquote>
+<p><strong>联合广义平稳性</strong>: 随机信号 $\{X(t),t\in T\}$ 与 $\{Y(t),t\in T\}$，如果单个是广义平稳的，且其<strong>互相关函数</strong>存在，并与两时刻 $(t_1,t_2)$ 的绝对值无关，只与<strong>时刻相对差</strong> $\tau = t_1-t_2$ 有关，即 $R_{XY}(t_1,t_2)=R_{XY}(t+\tau,t)=R_{XY}(\tau)$，则称 $X(t)$ 与 $Y(t)$ 具有联合广义平稳性</p>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/3.%E5%B9%B3%E7%A8%B3%E6%80%A7%E4%B8%8E%E5%8A%9F%E7%8E%87%E8%B0%B1%E5%AF%86%E5%BA%A6/image-20261118230029705.png" alt="image-20261118230029705"></p>
+</blockquote>
+<h2 id="自相关函数与自协方差函数">
+<a class="header-anchor" href="#%e8%87%aa%e7%9b%b8%e5%85%b3%e5%87%bd%e6%95%b0%e4%b8%8e%e8%87%aa%e5%8d%8f%e6%96%b9%e5%b7%ae%e5%87%bd%e6%95%b0"></a>
+自相关函数与自协方差函数
+</h2><p>自相关函数:
+</p>
+$$
+R(\tau) = E\big[X(t+\tau)X(t)\big] = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} x_1 x_2 f(x_1,x_2;t+\tau,t)\mathrm{d}x_1\mathrm{d}x_2
+$$<p>
+自协方差函数:
+</p>
+$$
+C(\tau) = E\big[(X(t+\tau)-m)(X(t)-m)\big] = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} (x_1-m)(x_2-m) f(x_1,x_2;t+\tau,t)\mathrm{d}x_1\mathrm{d}x_2
+$$<p>
+且 $C(\tau) = R(\tau)-m^2$</p>
+<p>自相关函数的性质:</p>
+<ul>
+<li>共轭对称性: $R(\tau)=R(-\tau)$</li>
+<li>若 $X(t)$ 是实广义平稳随机信号, 则有相关函数在原点处大于零, 并达到最大值 $|R(\tau)|\le R(0)$</li>
+</ul>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/3.%E5%B9%B3%E7%A8%B3%E6%80%A7%E4%B8%8E%E5%8A%9F%E7%8E%87%E8%B0%B1%E5%AF%86%E5%BA%A6/image-20261118231852287.png" alt="image-20261118231852287"></p>
+</blockquote>
+<h2 id="互相关函数与互协方差函数">
+<a class="header-anchor" href="#%e4%ba%92%e7%9b%b8%e5%85%b3%e5%87%bd%e6%95%b0%e4%b8%8e%e4%ba%92%e5%8d%8f%e6%96%b9%e5%b7%ae%e5%87%bd%e6%95%b0"></a>
+互相关函数与互协方差函数
+</h2><p>联合广义平稳随机信号 $X(t)$ 与 $Y(t)$</p>
+<p>互相关函数:
+</p>
+$$
+R_{XY}(\tau) = E\big[X(t+\tau)Y(t)\big]
+$$<p>
+互协方差函数:
+</p>
+$$
+C_{XY}(\tau) = E\big[(X(t+\tau)-m_X)(Y(t)-m_Y)\big] = R_{XY}(\tau)-m_X m_Y
+$$<p>
+互相关系数函数:
+</p>
+$$
+\rho_{XY}(\tau) = \frac{C_{XY}(\tau)}{\sqrt{C_X(0)C_Y(0)}}
+$$<p>
+自相关函数的性质:</p>
+<ul>
+<li>如果 $X(t)$ 与 $Y(t)$ 正交, 则 $R_{XY}(\tau) = R_{YX}(\tau) = 0$</li>
+<li>如果 $X(t)$ 与 $Y(t)$ 无关, 则 $\rho_{XY}(\tau) = \rho_{YX}(\tau) = 0$, $R_{XY}(\tau)=m_X m_Y$</li>
+</ul>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/3.%E5%B9%B3%E7%A8%B3%E6%80%A7%E4%B8%8E%E5%8A%9F%E7%8E%87%E8%B0%B1%E5%AF%86%E5%BA%A6/image-20261119150048345.png" alt="image-20261119150048345"></p>
+</blockquote>
+<blockquote>
+<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/3.%E5%B9%B3%E7%A8%B3%E6%80%A7%E4%B8%8E%E5%8A%9F%E7%8E%87%E8%B0%B1%E5%AF%86%E5%BA%A6/image-20261119150521792.png" alt="image-20261119150521792"></p>
+</blockquote>
+<p>实际工程中的大多数随机信号，当两观察时刻间距越远，相应随机变量的相关性通常会越弱，因此，<strong>如果随机信号不是周期平稳的，当两观察时刻间距趋于无穷远时，可以认为是彼此无关的</strong>。
+</p>
+$$
+\lim_{\tau\to\infty} C(t+\tau,t) = 0 \quad\rightarrow\quad \lim_{\tau\to\infty} R(\tau) = m^2
+\\
+\lim_{\tau\to\infty} C_{XY}(t+\tau,t) = 0 \quad\rightarrow\quad \lim_{\tau\to\infty} R_{XY}(\tau) = m_X m_Y
+$$<h2 id="傅里叶变换">
+<a class="header-anchor" href="#%e5%82%85%e9%87%8c%e5%8f%b6%e5%8f%98%e6%8d%a2"></a>
+傅里叶变换
+</h2><p>傅里叶变换的前置条件: $x(t)$ 是非周期实函数</p>
+<ul>
+<li>$x(t)$ 在 $(-\infty,\infty)$ 范围内满足狄利赫利条件；有限个极值；有限个断点，断点为有限值</li>
+<li>$x(t)$ <strong>绝对可积</strong>，即 $\displaystyle\int_{-\infty}^{\infty} |x(t)| \mathrm{d}t < \infty$</li>
+<li>$x(t)$ 信号总能量有限，即 $\displaystyle\int_{-\infty}^{\infty} |x(t)|^2 \mathrm{d}t < \infty$</li>
+</ul>
+<p>$x(t)$ 的傅里叶变换为 $X(\omega) = \int_{-\infty}^{\infty} x(t) e^{-j\omega t} dt$, 逆变换为 $x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega) e^{j\omega t} d\omega$</p>
+<h2 id="随机信号的功率谱密度">
+<a class="header-anchor" href="#%e9%9a%8f%e6%9c%ba%e4%bf%a1%e5%8f%b7%e7%9a%84%e5%8a%9f%e7%8e%87%e8%b0%b1%e5%af%86%e5%ba%a6"></a>
+随机信号的功率谱密度
+</h2><p>随机信号 $X(t)$，其一个样本函数为 $X(t,s)$，取其截断函数 $X_T(t,s)$
+</p>
+$$
+X_T(t,s)=
+\begin{cases}
+X(t,s), & t\in[-T,T] \\
+0, & \text{其它}
+\end{cases}
+$$<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/3.%E5%B9%B3%E7%A8%B3%E6%80%A7%E4%B8%8E%E5%8A%9F%E7%8E%87%E8%B0%B1%E5%AF%86%E5%BA%A6/image-20261119153920493.png" alt="image-20261119153920493"></p>
+<p>此时 $X(t)$ 为有限值, 则 $X_T(t,s)$ 的傅里叶变换存在:
+</p>
+$$
+\begin{align}
+X_T(\omega,s) &= \int_{-\infty}^{\infty} X_T(t,s) e^{-\mathrm{j}\omega t} \mathrm{d}t \\
+&= \int_{-T}^{T} X(t,s) e^{-\mathrm{j}\omega t} \mathrm{d}t
+\end{align}
+$$<p>
+应用帕塞瓦尔公式:
+</p>
+$$
+\int_{-T}^{T} X^{2}(t,s)\mathrm{d}t = \frac{1}{2\pi}\int_{-\infty}^{\infty} \big|X_{T}(\omega,s)\big|^{2}\mathrm{d}\omega
+$$<p>
+令 $T \to \infty$，再求极限，交换求统计平均和积分的次序，得到平均功率 $P_X$:
+</p>
+$$
+P_X \equiv \lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T} E\big[X^2(t,s)\big] \mathrm{d}t
+= \frac{1}{2\pi}\int_{-\infty}^{\infty} S_X(\omega)\mathrm{d}\omega
+$$<ul>
+<li>$P_X$ 为确定值, 不是随机变量</li>
+<li>$S_X(\omega)$ 为确定性实函数</li>
+</ul>
+</div>
     <footer class="article-footer"><ul class="article-category-list"><li class="article-tag-list-item" data-aos="zoom-in">
     <a
       class="article-category-link"
@@ -282,6 +439,18 @@
         ></a>
         <div class="article-nav-caption">前一篇</div>
         <h3 class="article-nav-title">[随机信号] 随机变量与多维随机变量</h3>
+      </div><div class="article-nav-link-wrap right"><img
+              data-src="/byzh/image1.webp"
+              data-sizes="auto"
+              alt="[Papers] Performance...Radars"
+              class="lazyload"
+            /><a
+          href="/post/papers/electronics/performance...radars/"
+          aria-label="后一篇:[Papers] Performance...Radars"
+          title="后一篇:[Papers] Performance...Radars"
+        ></a>
+        <div class="article-nav-caption">后一篇</div>
+        <h3 class="article-nav-title">[Papers] Performance...Radars</h3>
       </div></nav></article></section>
         </div><footer id="footer" aria-label="Site footer">
   <div style="width: 100%; overflow: hidden">
@@ -303,10 +472,10 @@
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;182.1k</span
+          >&nbsp;186.2k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;08:13</span>
+        <span class="icon-coffee">&nbsp;08:22</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -334,7 +503,13 @@
   <ul>
     <li>
       <ul>
-        <li></li>
+        <li><a href="#平稳性">平稳性</a></li>
+        <li><a href="#严格平稳性">严格平稳性</a></li>
+        <li><a href="#广义平稳性">广义平稳性</a></li>
+        <li><a href="#自相关函数与自协方差函数">自相关函数与自协方差函数</a></li>
+        <li><a href="#互相关函数与互协方差函数">互相关函数与互协方差函数</a></li>
+        <li><a href="#傅里叶变换">傅里叶变换</a></li>
+        <li><a href="#随机信号的功率谱密度">随机信号的功率谱密度</a></li>
       </ul>
     </li>
   </ul>
@@ -352,12 +527,12 @@
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">227</div>
+    <div>文章</div><div class="sidebar-state-number">229</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
     <div class="sidebar-state-number">
-      34
+      35
     </div>
   </a>
   <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
@@ -519,7 +694,7 @@
           author: "byzh",
           title: "[随机信号] 3.平稳性与功率谱密度",
           url: "https:\/\/byzhrichard.github.io\/post\/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86\/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7\/3.%E5%B9%B3%E7%A8%B3%E6%80%A7%E4%B8%8E%E5%8A%9F%E7%8E%87%E8%B0%B1%E5%AF%86%E5%BA%A6\/",
-          description: "\r",
+          description: "\r平稳性\r平稳性: 随机信号的某些统计特性对于参量值\u0026quot;稳定不变\u0026quot;的性质 (一般只讨论参量值 $t$ 的变化)\n$f(x;t) = f(x;t\u002b\\Delta t) = f(x)$ -\u0026gt; 一维概率分布函数平稳 $m(t) = m(t\u002b\\Delta t) = \\mathrm{Const}$ -\u0026gt; 均值函数平稳 $R(t_1,t_2) = R(t_1\u002b\\Delta t,t_2\u002b\\Delta t)$ -\u0026gt; 自相关函数平稳 严格平稳性\r严格平稳性: 随机信号$\\{X(t),t\\in T\\}$，如果其任意$n$维概率分布函数具有下述移动不变性成立 (移动不变性: 任取 …",
           cover: "https:\/\/byzhrichard.github.io\/images\/banner.webp",
         };
       </script><script src="/js/insert_highlight.js" integrity="" crossorigin="anonymous" data-pjax ></script><script src="/js/tabs.js" integrity="" crossorigin="anonymous" data-pjax defer></script><script type="module" data-pjax>const PhotoSwipeLightbox = (await safeImport("https:\/\/npm.webcache.cn\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js", "sha384-DiL6M\/gG\u002bwmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF\/N6lrZi\/")).default;const initPswp = (gallery, children) => {

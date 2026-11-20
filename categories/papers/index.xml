@@ -12,12 +12,49 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Mon, 12 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 +0000</lastBuildDate>
     
     
     <atom:link href="https://byzhrichard.github.io/categories/papers/index.xml" rel="self" type="application/rss&#43;xml" />
     
 
+    
+    
+
+    <item>
+      <title>[Papers] Performance...Radars</title>
+      <link>https://byzhrichard.github.io/post/papers/electronics/performance...radars/</link>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/papers/electronics/performance...radars/</guid>
+      <description>
+        <![CDATA[<h1>[Papers] Performance...Radars</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="performance-evaluation-of-vibrational-measurements-through-mmwave-automotive-radars">
+<a class="header-anchor" href="#performance-evaluation-of-vibrational-measurements-through-mmwave-automotive-radars"></a>
+Performance Evaluation of Vibrational Measurements through mmWave Automotive Radars
+</h2><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">基于毫米波机动车雷达的振动测量的性能评估
+</span></span></code></pre></div><h2 id="abstract">
+<a class="header-anchor" href="#abstract"></a>
+Abstract
+</h2><p>Frequency Modulated: 频率可调: 调频</p>
+<p>Continuous Wave: 连续波</p>
+<p>micro-Doppler feature: 微多普勒特征</p>
+<p>nature: 属性, 本质</p>
+<p>transmission frequency: 发射频率</p>
+<p>bandwidth: 带宽</p>
+<p>chirp signal: 啁啾信号/线性调频信号</p>
+<p>millimeter: 毫米
+sub-millimeter: 亚毫米</p>
+<p>resolution: 分辨率</p>
+<p>exploit: 开发, 利用</p>
+        
+        <hr><p>本文2026-11-19首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-19</p>]]>
+      </description>
+      
+        <category>Papers</category>
+      
+    </item>
     
     
 

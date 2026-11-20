@@ -30,10 +30,21 @@
       <description>
         <![CDATA[<h1>[随机信号] 3.平稳性与功率谱密度</h1><p>作者：byzh（xxx@example.com）</p>
         
-          <h2 id="">
-<a class="header-anchor" href="#"></a>
-
-</h2>
+          <h2 id="平稳性">
+<a class="header-anchor" href="#%e5%b9%b3%e7%a8%b3%e6%80%a7"></a>
+平稳性
+</h2><p>平稳性: 随机信号的某些统计特性对于参量值&quot;稳定不变&quot;的性质
+(一般只讨论<strong>参量值 $t$</strong> 的变化)</p>
+<ul>
+<li>$f(x;t) = f(x;t+\Delta t) = f(x)$ -&gt; 一维概率分布函数平稳</li>
+<li>$m(t) = m(t+\Delta t) = \mathrm{Const}$ -&gt; 均值函数平稳</li>
+<li>$R(t_1,t_2) = R(t_1+\Delta t,t_2+\Delta t)$ -&gt; 自相关函数平稳</li>
+</ul>
+<h2 id="严格平稳性">
+<a class="header-anchor" href="#%e4%b8%a5%e6%a0%bc%e5%b9%b3%e7%a8%b3%e6%80%a7"></a>
+严格平稳性
+</h2><p>严格平稳性: 随机信号$\{X(t),t\in T\}$，如果其任意$n$维概率分布函数具有下述<strong>移动不变性</strong>成立
+(移动不变性: 任取$t_1,t_2,\dots,t_n\in T$与$x_1,x_2,\dots,x_n\in \mathbb{R}^n$，对于满足$t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t\in T$的任意$\Delta t$值，始终有 $F(x_1,x_2,\dots,x_n;t_1,t_2,\dots,t_n) = F(x_1,x_2,\dots,x_n;t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t)$)</p>
         
         <hr><p>本文2026-11-17首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-17</p>]]>
       </description>

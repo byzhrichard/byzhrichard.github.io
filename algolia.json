@@ -1,8 +1,20 @@
 [
   {
+    "objectID": "aac2cb476a417221d0eba56a434f9ba23ca5c0f2",
+    "permalink": "/post/%E6%AF%95%E8%AE%BE/%E5%89%8D%E7%BD%AE%E7%9F%A5%E8%AF%86/",
+    "title": "[毕设] 前置知识","content": "\r毫米波雷达\r毫米波通常指波长在 1～10 mm 左右的电磁波，对应频率约为 30～300 GHz\n我们的雷达工作在 77 GHz 附近\n$$\rc=f\\lambda\r$$ 波长短，适合进行精细的距离和运动测量 可以利用较大的调频带宽获得较高的距离分辨率 FMCW雷达\rFMCW 是 Frequency Modulated Continuous Wave 的缩写，中文叫作：调频连续波雷达\n连续发射电磁波 发射信号的频率随时间变化 通过比较发射信号与接收信号的频率差，估计目标距离 Chirp：线性调频信号(Linear Frequency Modulation，LFM)\r线性调频信号: 频率随时间变化\n一个 Chirp 周期: $$\r\\boxed{\\text{Chirp周期:}1000\\mu s}:\\boxed{\\text{Ramp时间:}40\\mu s}\\;\\boxed{\\text{Idle时间:}960\\mu s}\r$$ Ramp：雷达进行频率扫描的阶段 Idle：两个 Chirp 之间的空闲阶段 一个 Chirp 通常包含：\n起始频率（Start Frequency） 终止频率（End Frequency） 调频带宽（Bandwidth）: 一次 Chirp 扫频过程中频率变化的范围 $B=ST_{ramp}$ 调频斜率（Frequency Slope）: 单位时间内频率变化多少 $S$ Ramp 时间（Ramp Time）: 一次 Chirp 的频率扫描持续多久 Chirp 周期（Chirp Period）: 每隔多久发射一次新的 Chirp 测量目标距离\r以往:\n电磁波实际传播距离为：$2R$\n设电磁波传播时间为 \\(\\tau\\)，那么：$2R=c\\tau$\n所以：$R=\\frac{c\\tau}{2}$\n但是电磁波传播速度非常快，4～5 m 的目标对应的往返时间只有几十纳秒，直接测量这个时间并不容易\n-\u0026amp;gt; FMCW 雷达：不直接测量传播时间，而是测量发射信号和接收信号之间的频率差\n拍频(Beat Frequency)\r假设雷达发射一个频率不断升高的 Chirp。\n由于传播时间的存在，雷达接收到的信号实际上是之前发射的信号\n因此，在同一个时刻：\n发射信号的频率较高。 接收信号的频率较低。 两者之间就存在频率差, 称为 拍频$f_b$\n对于静止目标, 设调频斜 …","date": "2026-11-20 00:00:00",
+    "updated": "2026-11-20 00:00:00"
+  }, 
+  {
+    "objectID": "4704019e57e9de01ef71894a85dfd900a2fe1482",
+    "permalink": "/post/papers/electronics/performance...radars/",
+    "title": "[Papers] Performance...Radars","content": "\rPerformance Evaluation of Vibrational Measurements through mmWave Automotive Radars\r基于毫米波机动车雷达的振动测量的性能评估 Abstract\rFrequency Modulated: 频率可调: 调频\nContinuous Wave: 连续波\nmicro-Doppler feature: 微多普勒特征\nnature: 属性, 本质\ntransmission frequency: 发射频率\nbandwidth: 带宽\nchirp signal: 啁啾信号/线性调频信号\nmillimeter: 毫米 sub-millimeter: 亚毫米\nresolution: 分辨率\nexploit: 开发, 利用\nIn the present work: 在本研究中, 在本文中\ndisplacement: 目标位移\nlaser vibrometer: 激光测振仪 (文中被视为参考的测量仪器)\nin a cluttered scenario: 在杂乱的环境中\n由于目前市场上出现了大量价格低廉的商用调频连续波（Frequency Modulated Continuous Wave，FMCW）雷达传感器，且这些传感器主要面向汽车领域设计，因此，研究其能否应用于其他领域具有重要意义。 众所周知，利用雷达系统可以提取目标的微多普勒特征，从而识别目标的属性（即目标是什么），或者分析目标的振动状态。事实上，得益于较高的发射频率、较大的带宽以及极短的线性调频信号（Chirp），面向汽车应用设计的雷达能够实现亚毫米级的测量分辨率和较大的检测带宽。因此，本文提出将此类雷达应用于目标的振动分析。 本文旨在评估利用雷达能够提取哪些振动信息，以及其能够达到怎样的测量性能。本文的研究介绍了一种商用调频连续波（FMCW）雷达的应用，并将其在目标位移测量和振动频率测量方面的性能，与激光测振仪（Laser Vibrometer）的测量结果进行对比，其中激光测振仪被视为参考测量仪器。 实验结果表明，即使在存在杂乱的环境中，所测试的雷达与作为参考仪器的激光测振仪仍然能够获得相近的测量结果。 ","date": "2026-11-19 00:00:00",
+    "updated": "2026-11-19 00:00:00"
+  }, 
+  {
     "objectID": "a6132d8c2639c9a007172e5291ca01e6e7cb74ee",
     "permalink": "/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/3.%E5%B9%B3%E7%A8%B3%E6%80%A7%E4%B8%8E%E5%8A%9F%E7%8E%87%E8%B0%B1%E5%AF%86%E5%BA%A6/",
-    "title": "[随机信号] 3.平稳性与功率谱密度","content": "\r","date": "2026-11-17 00:00:00",
+    "title": "[随机信号] 3.平稳性与功率谱密度","content": "\r平稳性\r平稳性: 随机信号的某些统计特性对于参量值\u0026amp;quot;稳定不变\u0026amp;quot;的性质 (一般只讨论参量值 $t$ 的变化)\n$f(x;t) = f(x;t+\\Delta t) = f(x)$ -\u0026amp;gt; 一维概率分布函数平稳 $m(t) = m(t+\\Delta t) = \\mathrm{Const}$ -\u0026amp;gt; 均值函数平稳 $R(t_1,t_2) = R(t_1+\\Delta t,t_2+\\Delta t)$ -\u0026amp;gt; 自相关函数平稳 严格平稳性\r严格平稳性: 随机信号$\\{X(t),t\\in T\\}$，如果其任意$n$维概率分布函数具有下述移动不变性成立 (移动不变性: 任取$t_1,t_2,\\dots,t_n\\in T$与$x_1,x_2,\\dots,x_n\\in \\mathbb{R}^n$，对于满足$t_1+\\Delta t,t_2+\\Delta t,\\dots,t_n+\\Delta t\\in T$的任意$\\Delta t$值，始终有 $F(x_1,x_2,\\dots,x_n;t_1,t_2,\\dots,t_n) = F(x_1,x_2,\\dots,x_n;t_1+\\Delta t,t_2+\\Delta t,\\dots,t_n+\\Delta t)$)\n严格平稳随机信号的性质:\n其一维概率分布函数与时间t无关: $F(x;t)=F(x;t+\\Delta t)=F(x)$ (其概率密度函数与均值也与时间t无关) 其二维概率密度函数与两时刻无关, 只与两时刻的相对差有关 ($F(x_1,x_2;t_1,t_2) = F(x_1,x_2;\\tau)$) ($f(x_1,x_2;t_1,t_2) = f(x_1,x_2;\\tau)$) ($R(t_1,t_2) = R(t_1+\\Delta t,t_2+\\Delta t) = R(\\tau)$) ($C(t_1,t_2) = R(t_1,t_2)-m(t_1)m(t_2) = R(\\tau)-m^2 = C(\\tau)$) 严格平稳的判定: (证伪)\n若 $X(t)$ 为严格平稳的，则 $E\\left[X^k(t)\\right]$ 与时间 $t$ 无关，$k$ 为任意正整数 联合严格平稳性: 两个随机信号 $\\{X(t),t\\in T\\}$ 和 $\\{Y(t),t\\in T\\}$ 如果其任意 $n+m$ 维 …","date": "2026-11-17 00:00:00",
     "updated": "2026-11-17 00:00:00"
   }, 
   {

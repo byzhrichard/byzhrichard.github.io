@@ -12,12 +12,85 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Tue, 17 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 20 Nov 2026 00:00:00 +0000</lastBuildDate>
     
     
     <atom:link href="https://byzhrichard.github.io/index.xml" rel="self" type="application/rss&#43;xml" />
     
 
+    
+    
+
+    <item>
+      <title>[毕设] 前置知识</title>
+      <link>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E5%89%8D%E7%BD%AE%E7%9F%A5%E8%AF%86/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E5%89%8D%E7%BD%AE%E7%9F%A5%E8%AF%86/</guid>
+      <description>
+        <![CDATA[<h1>[毕设] 前置知识</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="毫米波雷达">
+<a class="header-anchor" href="#%e6%af%ab%e7%b1%b3%e6%b3%a2%e9%9b%b7%e8%be%be"></a>
+毫米波雷达
+</h2><p>毫米波通常指波长在 1～10 mm 左右的电磁波，对应频率约为 30～300 GHz</p>
+<blockquote>
+<p>我们的雷达工作在 77 GHz 附近</p>
+</blockquote>
+$$
+c=f\lambda
+$$<ul>
+<li><strong>波长</strong>短，适合进行精细的距离和运动测量</li>
+<li>可以利用较大的<strong>调频带宽</strong>获得较高的距离分辨率</li>
+</ul>
+<h2 id="fmcw雷达">
+<a class="header-anchor" href="#fmcw%e9%9b%b7%e8%be%be"></a>
+FMCW雷达
+</h2><p>FMCW 是 Frequency Modulated Continuous Wave 的缩写，中文叫作：<strong>调频连续波雷达</strong></p>
+        
+        <hr><p>本文2026-11-20首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-20</p>]]>
+      </description>
+      
+        <category>毕设</category>
+      
+    </item>
+    
+    
+
+    <item>
+      <title>[Papers] Performance...Radars</title>
+      <link>https://byzhrichard.github.io/post/papers/electronics/performance...radars/</link>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/papers/electronics/performance...radars/</guid>
+      <description>
+        <![CDATA[<h1>[Papers] Performance...Radars</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="performance-evaluation-of-vibrational-measurements-through-mmwave-automotive-radars">
+<a class="header-anchor" href="#performance-evaluation-of-vibrational-measurements-through-mmwave-automotive-radars"></a>
+Performance Evaluation of Vibrational Measurements through mmWave Automotive Radars
+</h2><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">基于毫米波机动车雷达的振动测量的性能评估
+</span></span></code></pre></div><h2 id="abstract">
+<a class="header-anchor" href="#abstract"></a>
+Abstract
+</h2><p>Frequency Modulated: 频率可调: 调频</p>
+<p>Continuous Wave: 连续波</p>
+<p>micro-Doppler feature: 微多普勒特征</p>
+<p>nature: 属性, 本质</p>
+<p>transmission frequency: 发射频率</p>
+<p>bandwidth: 带宽</p>
+<p>chirp signal: 啁啾信号/线性调频信号</p>
+<p>millimeter: 毫米
+sub-millimeter: 亚毫米</p>
+<p>resolution: 分辨率</p>
+<p>exploit: 开发, 利用</p>
+        
+        <hr><p>本文2026-11-19首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-19</p>]]>
+      </description>
+      
+        <category>Papers</category>
+      
+    </item>
     
     
 
@@ -30,10 +103,21 @@
       <description>
         <![CDATA[<h1>[随机信号] 3.平稳性与功率谱密度</h1><p>作者：byzh（xxx@example.com）</p>
         
-          <h2 id="">
-<a class="header-anchor" href="#"></a>
-
-</h2>
+          <h2 id="平稳性">
+<a class="header-anchor" href="#%e5%b9%b3%e7%a8%b3%e6%80%a7"></a>
+平稳性
+</h2><p>平稳性: 随机信号的某些统计特性对于参量值&quot;稳定不变&quot;的性质
+(一般只讨论<strong>参量值 $t$</strong> 的变化)</p>
+<ul>
+<li>$f(x;t) = f(x;t+\Delta t) = f(x)$ -&gt; 一维概率分布函数平稳</li>
+<li>$m(t) = m(t+\Delta t) = \mathrm{Const}$ -&gt; 均值函数平稳</li>
+<li>$R(t_1,t_2) = R(t_1+\Delta t,t_2+\Delta t)$ -&gt; 自相关函数平稳</li>
+</ul>
+<h2 id="严格平稳性">
+<a class="header-anchor" href="#%e4%b8%a5%e6%a0%bc%e5%b9%b3%e7%a8%b3%e6%80%a7"></a>
+严格平稳性
+</h2><p>严格平稳性: 随机信号$\{X(t),t\in T\}$，如果其任意$n$维概率分布函数具有下述<strong>移动不变性</strong>成立
+(移动不变性: 任取$t_1,t_2,\dots,t_n\in T$与$x_1,x_2,\dots,x_n\in \mathbb{R}^n$，对于满足$t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t\in T$的任意$\Delta t$值，始终有 $F(x_1,x_2,\dots,x_n;t_1,t_2,\dots,t_n) = F(x_1,x_2,\dots,x_n;t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t)$)</p>
         
         <hr><p>本文2026-11-17首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-17</p>]]>
       </description>
@@ -274,80 +358,6 @@ $$<ul>
 </h2><p><a href="https://o.xbottle.top/bottleskin/">https://o.xbottle.top/bottleskin/</a></p>
         
         <hr><p>本文2026-10-07首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-10-07</p>]]>
-      </description>
-      
-        <category>Minecraft</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[Civilization6] 胜利</title>
-      <link>https://byzhrichard.github.io/post/%E6%B8%B8%E6%88%8F/civilization6/</link>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/%E6%B8%B8%E6%88%8F/civilization6/</guid>
-      <description>
-        <![CDATA[<h1>[Civilization6] 胜利</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h2 id="基础">
-<a class="header-anchor" href="#%e5%9f%ba%e7%a1%80"></a>
-基础
-</h2><h4 id="1-资源">
-<a class="header-anchor" href="#1-%e8%b5%84%e6%ba%90"></a>
-1. 资源
-</h4><p>科技-军事工程学 -&gt; 硝石</p>
-<h4 id="2-mod">
-<a class="header-anchor" href="#2-mod"></a>
-2. Mod
-</h4><ul>
-<li>模组简中修缮与补全·伊启重构</li>
-<li>增强的模组管理器 Enhanced Mod Manager</li>
-<li>模组标题简中化</li>
-<li>快速交易 Quick Deals</li>
-<li>更好的报告页面 Better Report Screen (UI)</li>
-<li>政策卡显示收益 Extended Policy Cards [前置是<code>更好的报告页面</code>]</li>
-<li>更好的头像外交条 Extended Diplomacy Ribbon</li>
-<li>更详细的加载页面 Better Loading Screen (UI)</li>
-<li>更好的城邦界面 Better City States (UI)</li>
-<li>高级地图钉 Detailed Map Tacks</li>
-<li>更好的主菜单 Better Frontend (UI)</li>
-<li>更好的伟人面板 Real Great people</li>
-<li>超大视距 Enhanced Camera</li>
-</ul>
-<h2 id="奇观">
-<a class="header-anchor" href="#%e5%a5%87%e8%a7%82"></a>
-奇观
-</h2><h4 id="2-古典时代">
-<a class="header-anchor" href="#2-%e5%8f%a4%e5%85%b8%e6%97%b6%e4%bb%a3"></a>
-2. 古典时代
-</h4><p>罗马斗兽场(娱乐中心的): 六环的市中心 <code>文化+2, 忠诚度+2, 宜居度+2</code></p>
-        
-        <hr><p>本文2026-10-03首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-10-03</p>]]>
-      </description>
-      
-        <category>Civilization6</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[Minecraft] 材质包</title>
-      <link>https://byzhrichard.github.io/post/%E6%B8%B8%E6%88%8F/minecraft/%E6%9D%90%E8%B4%A8%E5%8C%85/</link>
-      <pubDate>Fri, 25 Sep 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/%E6%B8%B8%E6%88%8F/minecraft/%E6%9D%90%E8%B4%A8%E5%8C%85/</guid>
-      <description>
-        <![CDATA[<h1>[Minecraft] 材质包</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h2 id="ore-borders">
-<a class="header-anchor" href="#ore-borders"></a>
-Ore Borders
-</h2><p>矿物边缘高光</p>
-        
-        <hr><p>本文2026-09-25首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-09-25</p>]]>
       </description>
       
         <category>Minecraft</category>
