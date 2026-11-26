@@ -170,6 +170,7 @@
             </li>
           </ul>
         </li>
+        <li><a href="#正交解调">正交解调</a></li>
       </ul>
     </li>
   </ul>
@@ -543,6 +544,45 @@ $$<blockquote>
 <p>多普勒频移: 频率变化率
 <strong>多普勒频移 = 回波频率 - 发射频率</strong></p>
 </blockquote>
+<h2 id="正交解调">
+<a class="header-anchor" href="#%e6%ad%a3%e4%ba%a4%e8%a7%a3%e8%b0%83"></a>
+正交解调
+</h2><p>雷达不仅需要知道信号有多强，还需要知道信号的相位如何变化</p>
+<p>构造两个相互正交的参考信号：$\cos(2\pi ft)$, $-\sin(2\pi ft)$</p>
+<p>将接收到的信号分别与这两个参考信号进行混频、低通滤波，得到两个分量：$I=A\cos(\phi)$, $Q=A\sin(\phi)$</p>
+<ul>
+<li>
+<p>利用 $\cos^2(\phi)+\sin^2(\phi)=1$, 能计算信号<strong>幅度</strong> $A=\sqrt{I^2+Q^2}$</p>
+</li>
+<li>
+<p>通过反正切计算, 能计算信号<strong>相位</strong> $\phi=\operatorname{atan2}(Q,I)$</p>
+</li>
+</ul>
+<p>I/Q 最重要的作用：<strong>通过两个正交分量，完整恢复信号的幅度和相位</strong></p>
+<blockquote>
+<p>设接收信号为：$s(t)=A\cos(2\pi f_ct+\phi)$</p>
+<ul>
+<li>$\phi$: 我们想要获取的相位</li>
+<li>$f_c$: 待解调信号的频率</li>
+</ul>
+<p>在接收机内部产生两个参考信号：$LO_I(t)=\cos(2\pi f_ct)$, $LO_Q(t)=-\sin(2\pi f_ct)$</p>
+<ul>
+<li>频率相同，相位相差 \(90^\circ\)</li>
+<li>希望分别获得信号的余弦分量和正弦分量</li>
+</ul>
+<p>计算 $I$ 分量:</p>
+<ul>
+<li>$s(t)LO_I(t)=...=\frac{A}{2} \left[ \cos(\phi)+\cos(4\pi f_ct+\phi) \right]$</li>
+<li>经过低通滤波器（LPF），高频分量被滤除，剩下直流分量</li>
+<li>$I=\frac A2\cos(\phi)$</li>
+</ul>
+<p>计算 $Q$ 分量:</p>
+<ul>
+<li>$s(t)LO_Q(t)=...=\frac A2 \left[ \sin(\phi)-\sin(4\pi f_ct+\phi) \right]$</li>
+<li>经过低通滤波器（LPF），高频分量被滤除，剩下直流分量</li>
+<li>$Q=\frac A2\sin(\phi)$</li>
+</ul>
+</blockquote>
 </div>
     <footer class="article-footer"><ul class="article-category-list"><li class="article-tag-list-item" data-aos="zoom-in">
     <a
@@ -591,10 +631,10 @@ $$<blockquote>
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;186.2k</span
+          >&nbsp;186.8k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;08:22</span>
+        <span class="icon-coffee">&nbsp;08:23</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -653,6 +693,7 @@ $$<blockquote>
             </li>
           </ul>
         </li>
+        <li><a href="#正交解调">正交解调</a></li>
       </ul>
     </li>
   </ul>
