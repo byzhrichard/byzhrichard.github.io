@@ -153,7 +153,9 @@
         </li>
         <li><a href="#adc-采样-模数转换器采样">ADC 采样 (模数转换器采样)</a></li>
         <li><a href="#range-fft">Range FFT</a></li>
-        <li><a href="#距离分辨率">距离分辨率</a></li>
+        <li><a href="#距离分辨率-range-resolution">距离分辨率 (range resolution)</a></li>
+        <li><a href="#雷达理论上能够测量的最大距离">雷达理论上能够测量的最大距离</a></li>
+        <li><a href="#最大无模糊径向速度">最大无模糊径向速度</a></li>
         <li><a href="#快时间">快时间</a></li>
         <li><a href="#慢时间">慢时间</a></li>
         <li><a href="#doppler-fft---测量目标速度">Doppler FFT -&gt; 测量目标速度</a></li>
@@ -171,6 +173,7 @@
           </ul>
         </li>
         <li><a href="#正交解调">正交解调</a></li>
+        <li><a href="#混频">混频</a></li>
       </ul>
     </li>
   </ul>
@@ -188,7 +191,7 @@
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">229</div>
+    <div>文章</div><div class="sidebar-state-number">234</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
@@ -323,9 +326,32 @@ $$<ul>
 <li>终止频率（End Frequency）</li>
 <li>调频带宽（Bandwidth）: 一次 Chirp 扫频过程中频率变化的范围 $B=ST_{ramp}$</li>
 <li>调频斜率（Frequency Slope）: 单位时间内频率变化多少 $S$</li>
-<li>Ramp 时间（Ramp Time）: 一次 Chirp 的频率扫描持续多久</li>
+<li>Ramp 时间（Ramp Time）: 一次 Chirp 的频率扫描持续多久 (表示一次 Chirp 中频率变化持续的时间)</li>
 <li>Chirp 周期（Chirp Period）: 每隔多久发射一次新的 Chirp</li>
 </ul>
+<blockquote>
+<p>Chirp 信号：雷达发射出去的扫频信号
+差拍信号（Beat Signal）：发射信号与回波混频后的信号
+拍频（Beat Frequency）：差拍信号的频率</p>
+</blockquote>
+<blockquote>
+<p>假设雷达连续发射了 3 个 Chirp，每个 Chirp 采集 5 个 ADC 点:</p>
+<ul>
+<li>可以把数据组织成一个二维矩阵：$X= \begin{bmatrix} x_{0,0}&x_{0,1}&x_{0,2}&x_{0,3}&x_{0,4}\\ x_{1,0}&x_{1,1}&x_{1,2}&x_{1,3}&x_{1,4}\\ x_{2,0}&x_{2,1}&x_{2,2}&x_{2,3}&x_{2,4} \end{bmatrix}$
+<ul>
+<li>横向：快时间 (同一个 Chirp 内部的 ADC 采样点)</li>
+<li>纵向：慢时间 (不同 Chirp 之间的重复测量)</li>
+</ul>
+</li>
+<li>真实数据是
+<ul>
+<li>每个 Chirp 有 256 个 ADC 采样点</li>
+<li>连续 1200 个慢时间采样点, 便是 1200 个 Chirp</li>
+</ul>
+</li>
+<li>可以构造一个 $1200\times256$ 的复数矩阵</li>
+</ul>
+</blockquote>
 <h4 id="测量目标距离">
 <a class="header-anchor" href="#%e6%b5%8b%e9%87%8f%e7%9b%ae%e6%a0%87%e8%b7%9d%e7%a6%bb"></a>
 测量目标距离
@@ -347,8 +373,8 @@ $$<ul>
 <li>发射信号的频率较高。</li>
 <li>接收信号的频率较低。</li>
 </ul>
-<p>两者之间就存在频率差, 称为 <strong>拍频</strong>$f_b$</p>
-<p>对于静止目标, 设调频斜率为 $S$, 并且忽略其他非理想因素：$f_b=S\tau$</p>
+<p>两者之间就存在<strong>频率差</strong>, 称为 <strong>拍频</strong>$f_b$</p>
+<p>对于静止目标, 设调频斜率为 $S$, 并且忽略其他非理想因素：$\boxed{f_b=S\tau}$</p>
 <p>结合 $\tau=\frac{2R}{c}$, 得到 $f_b=\frac{2SR}{c}$</p>
 <p>整理得：
 </p>
@@ -371,26 +397,86 @@ Range FFT
 <li>Range FFT 的输入是一个 Chirp 内的 ADC 采样数据</li>
 <li>FFT 的维度是快时间维度</li>
 </ul>
-<h2 id="距离分辨率">
-<a class="header-anchor" href="#%e8%b7%9d%e7%a6%bb%e5%88%86%e8%be%a8%e7%8e%87"></a>
-距离分辨率
-</h2><p>距离分辨率表示雷达区分两个距离相近目标的能力: <strong>两个目标在距离上相隔多远时，雷达能够将它们区分开</strong></p>
+<h2 id="距离分辨率-range-resolution">
+<a class="header-anchor" href="#%e8%b7%9d%e7%a6%bb%e5%88%86%e8%be%a8%e7%8e%87-range-resolution"></a>
+距离分辨率 (range resolution)
+</h2><p>距离分辨率表示雷达区分两个距离相近目标的能力: <strong>两个目标在距离上相隔多远时，雷达能够将它们区分开</strong>
+(两个目标间距小于这个值，距离谱上会混在一起、分不开)</p>
 <p>FMCW 雷达的距离分辨率 $\Delta R$ 主要由<strong>带宽</strong> $B$ 决定：
 </p>
 $$
-\Delta R=\frac{c}{2B}
+\boxed{\Delta R=\frac{c}{2B}}
 $$<blockquote>
-<p>推到: $2R=c\tau=c/f$ -&gt; $R=c/2f$ -&gt; $\Delta R=c/2B$</p>
+<p>对于一个目标:
+</p>
+$$
+> f_b=S\tau
+> \\
+> f_b=S\frac{2R}{c}
+> $$<p>
+对于两个目标:
+</p>
+$$
+> \Delta f_b=S\frac{2\Delta R}{c}
+> $$<p>
+假设实际用于处理的有效观测时间为 $T$，那么频率分辨率近似为：
+</p>
+$$
+> \Delta f_b=\frac{1}{T}
+> $$<p>
+代入整理:
+</p>
+$$
+> \Delta R=\frac{c}{2ST}
+> \\
+> \Delta R=\frac{c}{2B}
+> $$</blockquote>
+<h2 id="雷达理论上能够测量的最大距离">
+<a class="header-anchor" href="#%e9%9b%b7%e8%be%be%e7%90%86%e8%ae%ba%e4%b8%8a%e8%83%bd%e5%a4%9f%e6%b5%8b%e9%87%8f%e7%9a%84%e6%9c%80%e5%a4%a7%e8%b7%9d%e7%a6%bb"></a>
+雷达理论上能够测量的最大距离
+</h2><p>$f_s$: ADC 采样率（Sampling Frequency）</p>
+<p>根据奈奎斯特采样定理，理论上能够采样的最高频率为:
+</p>
+$$
+f_{b,\max}=\frac{f_s}{2}
+$$<p>
+将最大拍频代入距离公式:
+</p>
+$$
+R_{\max}=\frac{cf_{b,\max}}{2S}
+\\
+\boxed{R_{\max}=\frac{cf_s}{4S}}
+$$<h2 id="最大无模糊径向速度">
+<a class="header-anchor" href="#%e6%9c%80%e5%a4%a7%e6%97%a0%e6%a8%a1%e7%b3%8a%e5%be%84%e5%90%91%e9%80%9f%e5%ba%a6"></a>
+最大无模糊径向速度
+</h2><blockquote>
+<p>ADC 采样率：一个 Chirp 内部每秒采集多少个 ADC 点 $f_s$
+慢时间采样率：每秒获取多少次 Chirp 测量结果 $f_s^{slow}$</p>
 </blockquote>
-<h2 id="快时间">
+<p>根据奈奎斯特采样定理，能够无模糊表示的多普勒频率范围为：
+</p>
+$$
+-\frac{f_s^{slow}}{2} \leq f_D \leq \frac{f_s^{slow}}{2}
+$$<p>
+根据 $v=\frac{\lambda f_D}{2}$, 得到最大无模糊速度 $v_{\max}$:
+</p>
+$$
+v_{\max}=\frac{\lambda f_s^{slow}}{4}
+$$<h2 id="快时间">
 <a class="header-anchor" href="#%e5%bf%ab%e6%97%b6%e9%97%b4"></a>
 快时间
-</h2><p>快时间: 一个 Chirp 内部的采样时间</p>
+</h2><blockquote>
+<p>快时间：观察<strong>一个 Chirp 内部</strong>的信号变化，主要用于测量<strong>距离</strong></p>
+</blockquote>
+<p>快时间: 一个 Chirp 内部的采样时间</p>
 <p>快时间主要用于提取目标距离信息, 也就是Range FFT</p>
 <h2 id="慢时间">
 <a class="header-anchor" href="#%e6%85%a2%e6%97%b6%e9%97%b4"></a>
 慢时间
-</h2><p>雷达每隔 1 ms 发射一个 Chirp，因此可以按照时间顺序得到：$t_0,t_1,t_2,\ldots,t_{1199}$</p>
+</h2><blockquote>
+<p>慢时间：观察<strong>多个 Chirp 之间</strong>的信号变化，主要用于测量<strong>速度</strong></p>
+</blockquote>
+<p>雷达每隔 1 ms 发射一个 Chirp，因此可以按照时间顺序得到：$t_0,t_1,t_2,\ldots,t_{1199}$</p>
 <p>慢时间主要用于观察目标随时间发生的变化:</p>
 <ul>
 <li>目标径向速度</li>
@@ -582,6 +668,24 @@ $$<blockquote>
 <li>经过低通滤波器（LPF），高频分量被滤除，剩下直流分量</li>
 <li>$Q=\frac A2\sin(\phi)$</li>
 </ul>
+<p>实际使用时，可以对 I、Q 两路结果分别乘以 2，进行幅度归一化</p>
+</blockquote>
+<h2 id="混频">
+<a class="header-anchor" href="#%e6%b7%b7%e9%a2%91"></a>
+混频
+</h2><p>把两个不同频率的信号相乘，从而产生它们的和频与差频</p>
+<p>在 FMCW 雷达中: 把频率很高的雷达发射信号与接收到的回波进行混频，得到一个频率低得多、方便 ADC 采样和处理的差拍信号</p>
+<p>假设有两个余弦信号: $s_1(t)=A_1\cos(2\pi f_1t)$, $s_2(t)=A_2\cos(2\pi f_2t)$</p>
+<p>让两个信号相乘: $s_{\text{mix}}(t)=s_1(t)s_2(t) = \frac{A_1A_2}{2} \left[ \cos(2\pi(f_1-f_2)t) + \cos(2\pi(f_1+f_2)t) \right]$</p>
+<p>原本两个信号的频率分别是 \(f_1\) 和 \(f_2\)，相乘后产生了两个新频率：</p>
+<ul>
+<li>差频: $|f_1-f_2|$</li>
+<li>和频: $f_1+f_2$</li>
+</ul>
+<p>和频非常高，差频相对较低，因此我们使用低通滤波器（LPF）</p>
+<blockquote>
+<p>雷达发射的信号频率非常高 (直接对 77 GHz 的回波进行数字采样，需要极高的采样率)</p>
+<p>真正关心的不是 77 GHz 这个载波本身，而是发射信号与回波之间的频率差</p>
 </blockquote>
 </div>
     <footer class="article-footer"><ul class="article-category-list"><li class="article-tag-list-item" data-aos="zoom-in">
@@ -610,6 +714,18 @@ $$<blockquote>
         ></a>
         <div class="article-nav-caption">前一篇</div>
         <h3 class="article-nav-title">[Papers] Performance...Radars</h3>
+      </div><div class="article-nav-link-wrap right"><img
+              data-src="/byzh/image1.webp"
+              data-sizes="auto"
+              alt="[工具] Ditto"
+              class="lazyload"
+            /><a
+          href="/post/%E5%B7%A5%E5%85%B7/ditto/"
+          aria-label="后一篇:[工具] Ditto"
+          title="后一篇:[工具] Ditto"
+        ></a>
+        <div class="article-nav-caption">后一篇</div>
+        <h3 class="article-nav-title">[工具] Ditto</h3>
       </div></nav></article></section>
         </div><footer id="footer" aria-label="Site footer">
   <div style="width: 100%; overflow: hidden">
@@ -631,10 +747,10 @@ $$<blockquote>
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;186.8k</span
+          >&nbsp;188.5k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;08:23</span>
+        <span class="icon-coffee">&nbsp;08:31</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -676,7 +792,9 @@ $$<blockquote>
         </li>
         <li><a href="#adc-采样-模数转换器采样">ADC 采样 (模数转换器采样)</a></li>
         <li><a href="#range-fft">Range FFT</a></li>
-        <li><a href="#距离分辨率">距离分辨率</a></li>
+        <li><a href="#距离分辨率-range-resolution">距离分辨率 (range resolution)</a></li>
+        <li><a href="#雷达理论上能够测量的最大距离">雷达理论上能够测量的最大距离</a></li>
+        <li><a href="#最大无模糊径向速度">最大无模糊径向速度</a></li>
         <li><a href="#快时间">快时间</a></li>
         <li><a href="#慢时间">慢时间</a></li>
         <li><a href="#doppler-fft---测量目标速度">Doppler FFT -&gt; 测量目标速度</a></li>
@@ -694,6 +812,7 @@ $$<blockquote>
           </ul>
         </li>
         <li><a href="#正交解调">正交解调</a></li>
+        <li><a href="#混频">混频</a></li>
       </ul>
     </li>
   </ul>
@@ -711,7 +830,7 @@ $$<blockquote>
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">229</div>
+    <div>文章</div><div class="sidebar-state-number">234</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
