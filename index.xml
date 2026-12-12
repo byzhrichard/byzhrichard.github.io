@@ -12,12 +12,88 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
     
     
     <atom:link href="https://byzhrichard.github.io/index.xml" rel="self" type="application/rss&#43;xml" />
     
 
+    
+    
+
+    <item>
+      <title>[钩针] 钩针</title>
+      <link>https://byzhrichard.github.io/post/%E9%92%A9%E9%92%88/</link>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/%E9%92%A9%E9%92%88/</guid>
+      <description>
+        <![CDATA[<h1>[钩针] 钩针</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="工具">
+<a class="header-anchor" href="#%e5%b7%a5%e5%85%b7"></a>
+工具
+</h2><p>3mm钩针</p>
+<h2 id="拿针姿势">
+<a class="header-anchor" href="#%e6%8b%bf%e9%92%88%e5%a7%bf%e5%8a%bf"></a>
+拿针姿势
+</h2><p>握刀式:</p>
+<p><img src="/post/%E9%92%A9%E9%92%88/image-20261212232918877.png" alt="image-20261212232918877"></p>
+<p>握笔式:</p>
+<p><img src="/post/%E9%92%A9%E9%92%88/image-20261212232950280.png" alt="image-20261212232950280"></p>
+<h2 id="左手">
+<a class="header-anchor" href="#%e5%b7%a6%e6%89%8b"></a>
+左手
+</h2><p><img src="/post/%E9%92%A9%E9%92%88/image-20261212233334144.png" alt="image-20261212233334144"></p>
+<h2 id="起针">
+<a class="header-anchor" href="#%e8%b5%b7%e9%92%88"></a>
+起针
+</h2><h4 id="1锁针起针">
+<a class="header-anchor" href="#1%e9%94%81%e9%92%88%e8%b5%b7%e9%92%88"></a>
+1.锁针起针
+</h4><p>后往前, 按住结, 穿入 -&gt; 前往后, 拉回</p>
+<blockquote>
+<p>起针不算针数</p>
+</blockquote>
+<h2 id="锁针">
+<a class="header-anchor" href="#%e9%94%81%e9%92%88"></a>
+锁针
+</h2><p>前往后, 拉回</p>
+<h2 id="引拔针">
+<a class="header-anchor" href="#%e5%bc%95%e6%8b%94%e9%92%88"></a>
+引拔针
+</h2><p>再勾一个锁针 -&gt; 从中间穿过线源所在结的上一个结 -&gt; 从后往前拉回, 再拉回</p>
+        
+        <hr><p>本文2026-12-12首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-12-12</p>]]>
+      </description>
+      
+        <category>钩针</category>
+      
+    </item>
+    
+    
+
+    <item>
+      <title>[工具] 微小振动</title>
+      <link>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E5%BE%AE%E5%B0%8F%E6%8C%AF%E5%8A%A8/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E5%BE%AE%E5%B0%8F%E6%8C%AF%E5%8A%A8/</guid>
+      <description>
+        <![CDATA[<h1>[工具] 微小振动</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="理论推导">
+<a class="header-anchor" href="#%e7%90%86%e8%ae%ba%e6%8e%a8%e5%af%bc"></a>
+理论推导
+</h2><p>卡车整体没有移动，但是发动机运转会导致车身某个部位发生微小振动
+当机动车发生微小振动时，毫米波雷达能否通过分析回波信号的<strong>相位变化</strong>，恢复机动车的<strong>振动位移</strong>，并进一步识别<strong>振动频率</strong></p>
+        
+        <hr><p>本文2026-12-11首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-12-11</p>]]>
+      </description>
+      
+        <category>工具</category>
+      
+    </item>
     
     
 
@@ -273,85 +349,6 @@ sub-millimeter: 亚毫米</p>
 (移动不变性: 任取$t_1,t_2,\dots,t_n\in T$与$x_1,x_2,\dots,x_n\in \mathbb{R}^n$，对于满足$t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t\in T$的任意$\Delta t$值，始终有 $F(x_1,x_2,\dots,x_n;t_1,t_2,\dots,t_n) = F(x_1,x_2,\dots,x_n;t_1+\Delta t,t_2+\Delta t,\dots,t_n+\Delta t)$)</p>
         
         <hr><p>本文2026-11-17首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-17</p>]]>
-      </description>
-      
-        <category>随机信号</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[随机信号] 随机信号</title>
-      <link>https://byzhrichard.github.io/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/2.%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/</link>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/2.%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/</guid>
-      <description>
-        <![CDATA[<h1>[随机信号] 随机信号</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h2 id="随机信号">
-<a class="header-anchor" href="#%e9%9a%8f%e6%9c%ba%e4%bf%a1%e5%8f%b7"></a>
-随机信号
-</h2><p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/2.%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/image-20261116220712279.png" alt="image-20261116220712279"></p>
-<p>噪声只可能是这几种波形中的一个</p>
-<p><strong>样本函数</strong>: $x_1(t)$, $x_2(t)$, &hellip;, $x_n(t)$</p>
-<p><strong>随机信号</strong>: $X(t,s)$ 简写为 $X(t)$
-不仅是时间t的函数, 还是实验可能结果s的函数</p>
-<p>随机信号是随时间变化的随机变量</p>
-        
-        <hr><p>本文2026-11-16首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-16</p>]]>
-      </description>
-      
-        <category>随机信号</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[随机信号] 随机变量与多维随机变量</title>
-      <link>https://byzhrichard.github.io/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/1.%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E4%B8%8E%E5%A4%9A%E7%BB%B4%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/</link>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/1.%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E4%B8%8E%E5%A4%9A%E7%BB%B4%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/</guid>
-      <description>
-        <![CDATA[<h1>[随机信号] 随机变量与多维随机变量</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h2 id="随机变量">
-<a class="header-anchor" href="#%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f"></a>
-随机变量
-</h2><p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/1.%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E4%B8%8E%E5%A4%9A%E7%BB%B4%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/image-20261116201751430.png" alt="image-20261116201751430"></p>
-<p>随机变量: $X(s)$</p>
-<ul>
-<li>离散型</li>
-<li>连续型</li>
-</ul>
-<h2 id="概率分布函数">
-<a class="header-anchor" href="#%e6%a6%82%e7%8e%87%e5%88%86%e5%b8%83%e5%87%bd%e6%95%b0"></a>
-概率分布函数
-</h2>$$
-F_{X}(x)=P[X(s)\le x]
-$$<ul>
-<li>区间概率特性: $P[a<X\le b]=F(b)-F(a)$</li>
-<li>单调递增</li>
-<li>极限: $F(+\infty)=1,F(-\infty)=0$</li>
-<li>右连续性</li>
-</ul>
-<h2 id="概率密度函数">
-<a class="header-anchor" href="#%e6%a6%82%e7%8e%87%e5%af%86%e5%ba%a6%e5%87%bd%e6%95%b0"></a>
-概率密度函数
-</h2>$$
-f(x)=\frac{dF(x)}{dx}
-$$<ul>
-<li>区间概率特性: $P[a<X\le b]=\int_{a}^{b}f(x)dx$</li>
-<li>非负性</li>
-<li>面积为1</li>
-</ul>
-<blockquote>
-<p><img src="/post/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E9%9A%8F%E6%9C%BA%E4%BF%A1%E5%8F%B7/1.%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E4%B8%8E%E5%A4%9A%E7%BB%B4%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F/image-20261116202450108.png" alt="image-20261116202450108"></p>
-        
-        <hr><p>本文2026-11-16首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-16</p>]]>
       </description>
       
         <category>随机信号</category>

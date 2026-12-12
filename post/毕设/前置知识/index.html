@@ -191,12 +191,12 @@
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">234</div>
+    <div>文章</div><div class="sidebar-state-number">236</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
     <div class="sidebar-state-number">
-      35
+      36
     </div>
   </a>
   <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
@@ -370,11 +370,24 @@ $$<ul>
 <p>由于传播时间的存在，雷达接收到的信号实际上是之前发射的信号</p>
 <p>因此，在同一个时刻：</p>
 <ul>
-<li>发射信号的频率较高。</li>
-<li>接收信号的频率较低。</li>
+<li><strong>发射信号的频率较高</strong></li>
+<li><strong>接收信号的频率较低</strong></li>
 </ul>
 <p>两者之间就存在<strong>频率差</strong>, 称为 <strong>拍频</strong>$f_b$</p>
 <p>对于静止目标, 设调频斜率为 $S$, 并且忽略其他非理想因素：$\boxed{f_b=S\tau}$</p>
+<blockquote>
+<p>静止目标:
+</p>
+$$
+> f_b=S\tau=\frac{\Delta f}{T}\frac{2R}{c}
+> $$<p>
+运动目标:
+</p>
+$$
+> f_b=\frac{\Delta f}{T}\frac{2R}{c}+f_d
+> $$<p>
+其中 $\Delta f$ 为发射和接收的Chirp信号的频率差</p>
+</blockquote>
 <p>结合 $\tau=\frac{2R}{c}$, 得到 $f_b=\frac{2SR}{c}$</p>
 <p>整理得：
 </p>
@@ -673,7 +686,7 @@ $$<blockquote>
 <h2 id="混频">
 <a class="header-anchor" href="#%e6%b7%b7%e9%a2%91"></a>
 混频
-</h2><p>把两个不同频率的信号相乘，从而产生它们的和频与差频</p>
+</h2><p><strong>把两个不同频率的信号相乘，从而产生它们的和频与差频</strong></p>
 <p>在 FMCW 雷达中: 把频率很高的雷达发射信号与接收到的回波进行混频，得到一个频率低得多、方便 ADC 采样和处理的差拍信号</p>
 <p>假设有两个余弦信号: $s_1(t)=A_1\cos(2\pi f_1t)$, $s_2(t)=A_2\cos(2\pi f_2t)$</p>
 <p>让两个信号相乘: $s_{\text{mix}}(t)=s_1(t)s_2(t) = \frac{A_1A_2}{2} \left[ \cos(2\pi(f_1-f_2)t) + \cos(2\pi(f_1+f_2)t) \right]$</p>
@@ -682,7 +695,7 @@ $$<blockquote>
 <li>差频: $|f_1-f_2|$</li>
 <li>和频: $f_1+f_2$</li>
 </ul>
-<p>和频非常高，差频相对较低，因此我们使用低通滤波器（LPF）</p>
+<p>和频非常高，<strong>差频</strong>相对较低，因此我们使用低通滤波器（LPF）</p>
 <blockquote>
 <p>雷达发射的信号频率非常高 (直接对 77 GHz 的回波进行数字采样，需要极高的采样率)</p>
 <p>真正关心的不是 77 GHz 这个载波本身，而是发射信号与回波之间的频率差</p>
@@ -747,10 +760,10 @@ $$<blockquote>
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;188.5k</span
+          >&nbsp;189.2k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;08:31</span>
+        <span class="icon-coffee">&nbsp;08:34</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -830,12 +843,12 @@ $$<blockquote>
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">234</div>
+    <div>文章</div><div class="sidebar-state-number">236</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
     <div class="sidebar-state-number">
-      35
+      36
     </div>
   </a>
   <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">

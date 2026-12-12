@@ -145,6 +145,7 @@
         <li><a href="#autoexeccfg">autoexec.cfg</a></li>
         <li><a href="#跑图自建房cfg">跑图自建房cfg</a></li>
         <li><a href="#完美世界电源设置">完美世界电源设置</a></li>
+        <li><a href="#清理缓存">清理缓存</a></li>
       </ul>
     </li>
   </ul>
@@ -162,12 +163,12 @@
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">234</div>
+    <div>文章</div><div class="sidebar-state-number">236</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
     <div class="sidebar-state-number">
-      35
+      36
     </div>
   </a>
   <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
@@ -318,6 +319,7 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;MWHEELUP&#34;</span> <span class="s2">&#34;player_ping&#34;</span> <span class="o">//</span> <span class="err">滚轮向上</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;MWHEELDOWN&#34;</span> <span class="s2">&#34;player_ping&#34;</span> <span class="o">//</span> <span class="err">滚轮向下</span>
 </span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;mouse4&#34;</span> <span class="s2">&#34;+voicerecord&#34;</span> <span class="o">//</span> <span class="err">麦克风</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;mouse5&#34;</span> <span class="s2">&#34;+voicerecord&#34;</span> <span class="o">//</span> <span class="err">麦克风</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;capslock&#34;</span> <span class="s2">&#34;+sprint&#34;</span> <span class="o">//</span> <span class="err">静步</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;shift&#34;</span> <span class="s2">&#34;+duck&#34;</span> <span class="o">//</span> <span class="err">蹲</span>
@@ -332,6 +334,7 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;y&#34;</span> <span class="s2">&#34;toggleconsole&#34;</span> <span class="o">//</span> <span class="err">控制台</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;u&#34;</span> <span class="s2">&#34;toggleconsole&#34;</span> <span class="o">//</span> <span class="err">控制台</span>
+</span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;p&#34;</span> <span class="s2">&#34;toggleconsole&#34;</span> <span class="o">//</span> <span class="err">控制台</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">bind</span> <span class="s2">&#34;-&#34;</span> <span class="s2">&#34;noclip&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">bind</span> <span class="s2">&#34;[&#34;</span> <span class="s2">&#34;say_team .clear&#34;</span>
@@ -351,8 +354,6 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">unbind</span> <span class="s2">&#34;F8&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="n">unbind</span> <span class="s2">&#34;F9&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="n">unbind</span> <span class="s2">&#34;F10&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">bind</span> <span class="s2">&#34;F7&#34;</span> <span class="s2">&#34;say_team nice shot! 好枪! Хороший пистолет!&#34;</span> 
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="n">bind</span> <span class="s2">&#34;F8&#34;</span> <span class="s2">&#34;say_team nice try! 可惜! жаль! เสียดายมาก! ざんねん! 아쉽다! Tiếc quá!&#34;</span> 
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;[&#34;</span> <span class="s2">&#34;demoui&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="n">bind</span> <span class="s2">&#34;]&#34;</span> <span class="s2">&#34;demo_togglepause&#34;</span>
@@ -363,33 +364,6 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">viewmodel_offset_y</span> <span class="mi">0</span>
 </span></span><span class="line"><span class="cl"><span class="n">viewmodel_offset_z</span> <span class="o">-</span><span class="mf">1.5</span>
 </span></span><span class="line"><span class="cl"><span class="n">viewmodel_presetpos</span> <span class="mi">2</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">准星</span><span class="o">-</span><span class="n">byzh</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshaircolor_r</span> <span class="mi">0</span>              <span class="o">//</span> <span class="err">红色分量</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshaircolor_g</span> <span class="mi">255</span>            <span class="o">//</span> <span class="err">绿色分量</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshaircolor_b</span> <span class="mi">213</span>            <span class="o">//</span> <span class="err">蓝色分量</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshair_drawoutline</span> <span class="mi">1</span>         <span class="o">//</span> <span class="err">轮廓开关</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshair_outlinethickness</span> <span class="mf">0.2</span>  <span class="o">//</span> <span class="err">轮廓厚度</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">准星</span><span class="o">-</span><span class="n">niko</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshaircolor_r</span> <span class="mi">0</span>              <span class="o">//</span> <span class="err">红色分量</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshaircolor_g</span> <span class="mi">255</span>            <span class="o">//</span> <span class="err">绿色分量</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshaircolor_b</span> <span class="mi">145</span>            <span class="o">//</span> <span class="err">蓝色分量</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshair_drawoutline</span> <span class="mi">0</span>         <span class="o">//</span> <span class="err">轮廓开关</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshair_outlinethickness</span> <span class="mi">0</span>    <span class="o">//</span> <span class="err">轮廓厚度</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshairstyle</span> <span class="mi">4</span>              <span class="o">//</span> <span class="err">静态准星</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshair_recoil</span> <span class="mi">0</span>            <span class="o">//</span> <span class="err">跟随后坐力</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshairdot</span> <span class="mi">0</span>                <span class="o">//</span> <span class="err">取消中心点</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshairsize</span> <span class="mi">1</span>               <span class="o">//</span> <span class="err">长度</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshairthickness</span> <span class="mi">1</span>          <span class="o">//</span> <span class="err">粗细</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshairgap</span> <span class="o">-</span><span class="mi">4</span>               <span class="o">//</span> <span class="err">间隙</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshairusealpha</span> <span class="mi">1</span>           <span class="o">//</span> <span class="err">透明度开关</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshairalpha</span> <span class="mi">255</span>            <span class="o">//</span> <span class="err">透明度</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshair_t</span> <span class="mi">0</span>                 <span class="o">//</span> <span class="n">T形准星设置</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshairgap_useweaponvalue</span> <span class="mi">0</span> <span class="o">//</span> <span class="err">准星间距设置</span>
-</span></span><span class="line"><span class="cl"><span class="o">//</span><span class="n">cl_crosshair_sniper_width</span> <span class="mi">1</span>      <span class="o">//</span> <span class="err">狙击十字线粗细</span>
-</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="o">//</span> <span class="err">投掷物准星</span>
 </span></span><span class="line"><span class="cl"><span class="n">cl_grenadecrosshair_flash</span> <span class="mi">1</span>
@@ -448,7 +422,8 @@ autoexec.cfg
 </span></span><span class="line"><span class="cl"><span class="n">echo</span> <span class="n">jamyoung</span><span class="o">/</span><span class="n">zywoo</span><span class="o">=</span><span class="n">CS44tQrbM4sQHOtNe58UdB5kDcNfrmB2i2Ucr6d4eWmv9A</span>
 </span></span><span class="line"><span class="cl"><span class="n">echo</span> <span class="n">zero</span><span class="o">=</span><span class="n">CSRabttav5pE5XaLjAadiKUR2en27bnBbRRPmYJ2U7mLXJ</span>
 </span></span><span class="line"><span class="cl"><span class="n">echo</span> <span class="err">小李</span><span class="o">=</span><span class="n">CSvNi8AJ4auDNYeYHo7cOMnLp7Cth2HaCDpRj68GUDGpmT</span>
-</span></span><span class="line"><span class="cl"><span class="n">echo</span> <span class="err">自用</span><span class="mi">1</span><span class="o">=</span><span class="n">CSWDYQU2idQkna3EUO9yfA8djGnrN2OejNybTjN9nNeShk</span>
+</span></span><span class="line"><span class="cl"><span class="n">echo</span> <span class="err">路人</span><span class="mi">1</span><span class="o">=</span><span class="n">CSWDYQU2idQkna3EUO9yfA8djGnrN2OejNybTjN9nNeShk</span>
+</span></span><span class="line"><span class="cl"><span class="n">echo</span> <span class="err">路人</span><span class="mi">2</span><span class="o">=</span><span class="n">CSQ7AnhfRJufNoAqj8cQWBEL4Cfhv5t2rhkEvFn3MNdzkW</span>
 </span></span><span class="line"><span class="cl"><span class="n">awaqwq</span>
 </span></span></code></pre></div><h2 id="跑图自建房cfg">
 <a class="header-anchor" href="#%e8%b7%91%e5%9b%be%e8%87%aa%e5%bb%ba%e6%88%bfcfg"></a>
@@ -527,6 +502,11 @@ autoexec.cfg
 </span></span></code></pre></div><p>复制GUID</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">gpedit.msc
 </span></span></code></pre></div><p>管理模板-&gt;系统-&gt;电源管理-&gt;指定自定义活动电源方案-&gt;启用(粘贴)</p>
+<h2 id="清理缓存">
+<a class="header-anchor" href="#%e6%b8%85%e7%90%86%e7%bc%93%e5%ad%98"></a>
+清理缓存
+</h2><p>win+e: 进入<code>%localappdata%/NVIDIA/DXCache</code>, 清理所有(不给删的跳过)</p>
+<p>win+e: 进入<code>%localappdata%/NVIDIA/GLCache</code>, 清理所有(不给删的跳过)</p>
 </div>
     <footer class="article-footer"><ul class="article-category-list"><li class="article-tag-list-item" data-aos="zoom-in">
     <a
@@ -587,10 +567,10 @@ autoexec.cfg
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;188.5k</span
+          >&nbsp;189.2k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;08:31</span>
+        <span class="icon-coffee">&nbsp;08:34</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -624,6 +604,7 @@ autoexec.cfg
         <li><a href="#autoexeccfg">autoexec.cfg</a></li>
         <li><a href="#跑图自建房cfg">跑图自建房cfg</a></li>
         <li><a href="#完美世界电源设置">完美世界电源设置</a></li>
+        <li><a href="#清理缓存">清理缓存</a></li>
       </ul>
     </li>
   </ul>
@@ -641,12 +622,12 @@ autoexec.cfg
 </div>
 <div class="sidebar-state">
   <div class="sidebar-state-article">
-    <div>文章</div><div class="sidebar-state-number">234</div>
+    <div>文章</div><div class="sidebar-state-number">236</div>
   </div>
   <a class="sidebar-state-category" href="/categories/" aria-label="sidebar-state-category-link">
     <div>分类</div>
     <div class="sidebar-state-number">
-      35
+      36
     </div>
   </a>
   <a class="sidebar-state-tag" href="/tags/" aria-label="sidebar-state-tag-link">
