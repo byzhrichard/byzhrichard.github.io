@@ -12,12 +12,132 @@
     
     <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
     
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
     
     
     <atom:link href="https://byzhrichard.github.io/index.xml" rel="self" type="application/rss&#43;xml" />
     
 
+    
+    
+
+    <item>
+      <title>[Python] numpy</title>
+      <link>https://byzhrichard.github.io/post/python/numpy/</link>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/python/numpy/</guid>
+      <description>
+        <![CDATA[<h1>[Python] numpy</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="npangle">
+<a class="header-anchor" href="#npangle"></a>
+np.angle
+</h2><p>提取复数的相位</p>
+<p>$z=Ae^{j\phi}$:</p>
+<ul>
+<li>$A$：幅度</li>
+<li>$\phi$：<strong>相位</strong> (返回的相位范围是 $[-\pi,\pi]$)</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="o">-&gt;</span> 
+</span></span><span class="line"><span class="cl"><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">π</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">π</span><span class="p">,</span> <span class="o">-</span><span class="n">π</span><span class="o">/</span><span class="mi">2</span><span class="p">])</span>
+</span></span></code></pre></div><h2 id="npunwrap">
+<a class="header-anchor" href="#npunwrap"></a>
+np.unwrap
+</h2><p>解决相位跳变</p>
+<p>假设真实相位一直在增加：$170^\circ,\ 175^\circ,\ 180^\circ,\ 185^\circ,\ 190^\circ$
+但由于相位的取值范围限制，实际提取出来可能是：$170^\circ,\ 175^\circ,\ -180^\circ,\ -175^\circ,\ -170^\circ$</p>
+        
+        <hr><p>本文2026-12-25首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-12-25</p>]]>
+      </description>
+      
+        <category>Python</category>
+      
+    </item>
+    
+    
+
+    <item>
+      <title>[毕设] 离散的傅里叶变换</title>
+      <link>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E7%A6%BB%E6%95%A3%E7%9A%84%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E7%A6%BB%E6%95%A3%E7%9A%84%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/</guid>
+      <description>
+        <![CDATA[<h1>[毕设] 离散的傅里叶变换</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="傅里叶变换">
+<a class="header-anchor" href="#%e5%82%85%e9%87%8c%e5%8f%b6%e5%8f%98%e6%8d%a2"></a>
+傅里叶变换
+</h2><p><strong>把一个复杂的信号，分解成不同频率的正弦波（或复指数信号），看看每种频率分别占了多少</strong></p>
+<p>例如，有一个信号：
+</p>
+$$
+x(t)=\sin(2\pi 10t)+0.5\sin(2\pi 30t)
+$$<p>
+实际上由两个正弦波组成：</p>
+        
+        <hr><p>本文2026-12-24首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-12-24</p>]]>
+      </description>
+      
+        <category>毕设</category>
+      
+    </item>
+    
+    
+
+    <item>
+      <title>[工具] Parsec</title>
+      <link>https://byzhrichard.github.io/post/%E5%B7%A5%E5%85%B7/parsec/</link>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/%E5%B7%A5%E5%85%B7/parsec/</guid>
+      <description>
+        <![CDATA[<h1>[工具] Parsec</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="parsec">
+<a class="header-anchor" href="#parsec"></a>
+Parsec
+</h2><p><a href="https://parsec.app/downloads">https://parsec.app/downloads</a></p>
+<p>设置-&gt;Host-&gt;底部<code>For advanced usage, you can edit the configuration file directly.</code></p>
+        
+        <hr><p>本文2026-12-23首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-12-23</p>]]>
+      </description>
+      
+        <category>工具</category>
+      
+    </item>
+    
+    
+
+    <item>
+      <title>[毕设] 雷达全流程</title>
+      <link>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E9%9B%B7%E8%BE%BE%E5%85%A8%E6%B5%81%E7%A8%8B/</link>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E9%9B%B7%E8%BE%BE%E5%85%A8%E6%B5%81%E7%A8%8B/</guid>
+      <description>
+        <![CDATA[<h1>[毕设] 雷达全流程</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="仿真信号">
+<a class="header-anchor" href="#%e4%bb%bf%e7%9c%9f%e4%bf%a1%e5%8f%b7"></a>
+仿真信号
+</h2><blockquote>
+<p>快时间: ADC 在一个 chirp 内的采样时刻 (256点) $t$
+[6e-6, &hellip;, 3.7875e-5], 长256</p>
+<p>慢时间: 第 m 个 chirp 的起始时刻 (1200个) (1kHz) $t_m$
+[0, &hellip;, 1.199], 长1200</p>
+</blockquote>
+<p>目标真实距离(1200个) = 初始距离 + 正弦振动
+</p>
+        
+        <hr><p>本文2026-12-22首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-12-22</p>]]>
+      </description>
+      
+        <category>毕设</category>
+      
+    </item>
     
     
 
@@ -206,134 +326,6 @@ Doppler FFT
       </description>
       
         <category>毕设</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[毕设] 雷达测距</title>
-      <link>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E9%9B%B7%E8%BE%BE%E6%B5%8B%E8%B7%9D/</link>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E9%9B%B7%E8%BE%BE%E6%B5%8B%E8%B7%9D/</guid>
-      <description>
-        <![CDATA[<h1>[毕设] 雷达测距</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h2 id="数据">
-<a class="header-anchor" href="#%e6%95%b0%e6%8d%ae"></a>
-数据
-</h2><p>假设雷达连续发射了 3 个 Chirp，每个 Chirp 采集 5 个 ADC 点</p>
-<p>可以把数据组织成一个二维矩阵：
-</p>
-$$
-X= \begin{bmatrix} x_{0,0}&x_{0,1}&x_{0,2}&x_{0,3}&x_{0,4}\\ x_{1,0}&x_{1,1}&x_{1,2}&x_{1,3}&x_{1,4}\\ x_{2,0}&x_{2,1}&x_{2,2}&x_{2,3}&x_{2,4} \end{bmatrix}
-$$<h2 id="range-fft">
-<a class="header-anchor" href="#range-fft"></a>
-Range FFT
-</h2><p>对于短时间, 从上面的矩阵中取一行 $X_0=[x_{0,0},x_{0,1},\cdots,x_{0,255}]$
--&gt; 包含了一个 Chirp 内部 256 个采样点的差拍信号</p>
-        
-        <hr><p>本文2026-12-03首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-12-03</p>]]>
-      </description>
-      
-        <category>毕设</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[工具] Ditto</title>
-      <link>https://byzhrichard.github.io/post/%E5%B7%A5%E5%85%B7/ditto/</link>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/%E5%B7%A5%E5%85%B7/ditto/</guid>
-      <description>
-        <![CDATA[<h1>[工具] Ditto</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h2 id="dito">
-<a class="header-anchor" href="#dito"></a>
-Dito
-</h2>
-        
-        <hr><p>本文2026-11-28首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-28</p>]]>
-      </description>
-      
-        <category>工具</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[毕设] 前置知识</title>
-      <link>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E5%89%8D%E7%BD%AE%E7%9F%A5%E8%AF%86/</link>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/%E6%AF%95%E8%AE%BE/%E5%89%8D%E7%BD%AE%E7%9F%A5%E8%AF%86/</guid>
-      <description>
-        <![CDATA[<h1>[毕设] 前置知识</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h2 id="毫米波雷达">
-<a class="header-anchor" href="#%e6%af%ab%e7%b1%b3%e6%b3%a2%e9%9b%b7%e8%be%be"></a>
-毫米波雷达
-</h2><p>毫米波通常指波长在 1～10 mm 左右的电磁波，对应频率约为 30～300 GHz</p>
-<blockquote>
-<p>我们的雷达工作在 77 GHz 附近</p>
-</blockquote>
-$$
-c=f\lambda
-$$<ul>
-<li><strong>波长</strong>短，适合进行精细的距离和运动测量</li>
-<li>可以利用较大的<strong>调频带宽</strong>获得较高的距离分辨率</li>
-</ul>
-<h2 id="fmcw雷达">
-<a class="header-anchor" href="#fmcw%e9%9b%b7%e8%be%be"></a>
-FMCW雷达
-</h2><p>FMCW 是 Frequency Modulated Continuous Wave 的缩写，中文叫作：<strong>调频连续波雷达</strong></p>
-        
-        <hr><p>本文2026-11-20首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-20</p>]]>
-      </description>
-      
-        <category>毕设</category>
-      
-    </item>
-    
-    
-
-    <item>
-      <title>[Papers] Performance...Radars</title>
-      <link>https://byzhrichard.github.io/post/papers/electronics/performance...radars/</link>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 &#43;0000</pubDate>
-      <author>xxx@example.com (byzh)</author>
-      <guid>https://byzhrichard.github.io/post/papers/electronics/performance...radars/</guid>
-      <description>
-        <![CDATA[<h1>[Papers] Performance...Radars</h1><p>作者：byzh（xxx@example.com）</p>
-        
-          <h2 id="performance-evaluation-of-vibrational-measurements-through-mmwave-automotive-radars">
-<a class="header-anchor" href="#performance-evaluation-of-vibrational-measurements-through-mmwave-automotive-radars"></a>
-Performance Evaluation of Vibrational Measurements through mmWave Automotive Radars
-</h2><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">基于毫米波机动车雷达的振动测量的性能评估
-</span></span></code></pre></div><h2 id="abstract">
-<a class="header-anchor" href="#abstract"></a>
-Abstract
-</h2><p>Frequency Modulated: 频率可调: 调频</p>
-<p>Continuous Wave: 连续波</p>
-<p>micro-Doppler feature: 微多普勒特征</p>
-<p>nature: 属性, 本质</p>
-<p>transmission frequency: 发射频率
-transmitted power: 发射功率</p>
-<p>transmitted signal: 发射信号</p>
-<p>bandwidth: 带宽</p>
-<p>chirp signal: 啁啾信号/线性调频信号</p>
-<p>millimeter: 毫米
-sub-millimeter: 亚毫米</p>
-        
-        <hr><p>本文2026-11-19首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-11-19</p>]]>
-      </description>
-      
-        <category>Papers</category>
       
     </item>
     

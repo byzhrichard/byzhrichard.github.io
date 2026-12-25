@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Python on byzh的博客</title>
+    <link>https://byzhrichard.github.io/categories/python/</link>
+    <description>Recent content from byzh的博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    
+    <managingEditor>xxx@example.com (byzh)</managingEditor>
+    <webMaster>xxx@example.com (byzh)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
+    
+    
+    <atom:link href="https://byzhrichard.github.io/categories/python/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>[Python] numpy</title>
+      <link>https://byzhrichard.github.io/post/python/numpy/</link>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 &#43;0000</pubDate>
+      <author>xxx@example.com (byzh)</author>
+      <guid>https://byzhrichard.github.io/post/python/numpy/</guid>
+      <description>
+        <![CDATA[<h1>[Python] numpy</h1><p>作者：byzh（xxx@example.com）</p>
+        
+          <h2 id="npangle">
+<a class="header-anchor" href="#npangle"></a>
+np.angle
+</h2><p>提取复数的相位</p>
+<p>$z=Ae^{j\phi}$:</p>
+<ul>
+<li>$A$：幅度</li>
+<li>$\phi$：<strong>相位</strong> (返回的相位范围是 $[-\pi,\pi]$)</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-py" data-lang="py"><span class="line"><span class="cl"><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="o">-&gt;</span> 
+</span></span><span class="line"><span class="cl"><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">π</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">π</span><span class="p">,</span> <span class="o">-</span><span class="n">π</span><span class="o">/</span><span class="mi">2</span><span class="p">])</span>
+</span></span></code></pre></div><h2 id="npunwrap">
+<a class="header-anchor" href="#npunwrap"></a>
+np.unwrap
+</h2><p>解决相位跳变</p>
+<p>假设真实相位一直在增加：$170^\circ,\ 175^\circ,\ 180^\circ,\ 185^\circ,\ 190^\circ$
+但由于相位的取值范围限制，实际提取出来可能是：$170^\circ,\ 175^\circ,\ -180^\circ,\ -175^\circ,\ -170^\circ$</p>
+        
+        <hr><p>本文2026-12-25首发于<a href='https://byzhrichard.github.io/'>byzh的博客</a>，最后修改于2026-12-25</p>]]>
+      </description>
+      
+        <category>Python</category>
+      
+    </item>
+    
+  </channel>
+</rss>
